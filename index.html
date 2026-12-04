@@ -99,7 +99,8 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .verdict{font-weight:900;font-stretch:118%;font-size:clamp(28px,5vw,40px)}
 .verdict.ok{color:var(--ok)}
 .verdict.ko{color:var(--red)}
-.auth{max-width:420px;margin:6vh auto 0}
+.auth{max-width:440px;margin:6vh auto 0}
+.code{font:800 clamp(22px,6vw,30px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:18px;border:3px solid var(--red);text-align:center;overflow-wrap:anywhere}
 .err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:8px}
 .hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
 .hist{border-collapse:collapse;width:100%;font-size:15px}
@@ -579,6 +580,38 @@ async function pull(){
 window.addEventListener("online",()=>{if(user&&API)pull()});
 
 // ---------- AUTH ----------
+const USER_RE=/^(?:[a-z0-9._-]{3,32}|[a-z0-9._%+-]{1,64}@[a-z0-9.-]+\.[a-z]{2,24})$/;
+const USER_MSG="Saisis une adresse e-mail valide, ou un identifiant de 3 à 32 caractères (lettres, chiffres, . _ -).";
+async function enter(u,pw,j){const us=sget("p2.users",{});const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);sset("p2.tok."+u,j.token);user=u;sset("p2.session",u);loadP();saveP(true);start();pull()}
+function codeView(code,title,next){
+ $("#tabs").hidden=true;
+ $("#view").innerHTML=`<div class="auth"><h1>${esc(title)}</h1><p class="lead">Voici ton <b>code de secours</b>. Il te permettra de choisir un nouveau mot de passe si tu l’oublies. Note-le maintenant, il ne sera plus jamais affiché.</p>
+ <div class="code">${esc(code)}</div>
+ <div class="row" style="margin-top:12px"><button id="cp">Copier le code</button><span id="cpm" class="small mut"></span></div>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:18px;font-size:15px"><input type="checkbox" id="ok" style="width:22px;height:22px">J’ai noté mon code de secours en lieu sûr</label>
+ <div class="row" style="margin-top:14px"><button class="pri" id="go" disabled>Continuer</button></div></div>`;
+ $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("#cpm").textContent="Copié."}catch(e){$("#cpm").textContent="Copie impossible : recopie-le à la main."}};
+ $("#ok").onchange=e=>$("#go").disabled=!e.target.checked;$("#go").onclick=next;
+}
+function resetView(){
+ $("#tabs").hidden=true;$("#who").innerHTML="";
+ $("#view").innerHTML=`<div class="auth"><h1>Mot de passe oublié</h1><p class="lead">Saisis ton e-mail ou identifiant, le code de secours reçu à l’inscription et ton nouveau mot de passe.</p>
+ <form id="rf"><label for="ru">E-mail ou identifiant</label><input id="ru" autocomplete="username" inputmode="email" required maxlength="120">
+ <label for="rc">Code de secours</label><input id="rc" required placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em">
+ <label for="rp">Nouveau mot de passe</label><input id="rp" type="password" autocomplete="new-password" required minlength="6">
+ <label for="rp2">Confirmer le nouveau mot de passe</label><input id="rp2" type="password" autocomplete="new-password" required minlength="6">
+ <div class="err" id="re"></div><div class="row"><button class="pri" type="submit">Changer mon mot de passe</button><button type="button" id="bk">Retour à la connexion</button></div></form>
+ <p class="small mut" style="margin-top:20px">Code de secours perdu ? Ton compte ne peut pas être récupéré automatiquement : demande une réinitialisation à l’administrateur du site.</p></div>`;
+ $("#bk").onclick=()=>authView("login");
+ $("#rf").onsubmit=async e=>{e.preventDefault();const u=$("#ru").value.trim().toLowerCase(),pw=$("#rp").value,er=$("#re");
+  if(!USER_RE.test(u)){er.textContent=USER_MSG;return}
+  if(pw!==$("#rp2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
+  const btn=e.submitter;if(btn)btn.disabled=true;
+  const r=await api("/api/reset",{method:"POST",body:{username:u,code:$("#rc").value,password:pw}});if(btn)btn.disabled=false;
+  if(!r.ok){er.textContent=r.status?(r.j.error||"Erreur ("+r.status+")."):"Serveur injoignable. Vérifie ta connexion internet.";return}
+  codeView(r.j.recovery_code,"Mot de passe changé",()=>enter(u,pw,r.j));
+ };
+}
 function authView(mode="login"){
  $("#tabs").hidden=true;$("#who").innerHTML="";
  const users=sget("p2.users",{});const has=Object.keys(users).length>0;
@@ -586,26 +619,26 @@ function authView(mode="login"){
  $("#view").innerHTML=`<div class="auth">
  <h1>${mode==="new"?"Créer mon espace":"Connexion"}</h1>
  <p class="lead">${mode==="new"?(API?"Ton compte synchronise ta progression sur tous tes appareils.":"Ton identifiant et ton mot de passe protègent ta progression sur cet appareil."):"Retrouve ta progression, tes flashcards et tes examens blancs."}</p>
- <form id="af"><label for="u">Identifiant</label><input id="u" autocomplete="username" required minlength="3" maxlength="32">
+ <form id="af"><label for="u">${API?"Adresse e-mail (ou identifiant)":"Identifiant ou e-mail"}</label><input id="u" autocomplete="username" inputmode="email" required minlength="3" maxlength="120">
  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${mode==="new"?"new-password":"current-password"}" required minlength="6">
  ${mode==="new"?'<label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" autocomplete="new-password" required minlength="6">':""}
  <div class="err" id="ae"></div>
  <div class="row"><button class="pri" type="submit">${mode==="new"?"Créer mon compte":"Se connecter"}</button>
- <button type="button" id="sw">${mode==="new"?(has||API?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div></form>
+ <button type="button" id="sw">${mode==="new"?(has||API?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div>${API&&mode==="login"?'<p style="margin-top:14px"><a href="#" id="fg">Mot de passe oublié ?</a></p>':""}</form>
  <p class="small mut" style="margin-top:24px">${API?"Ta progression est enregistrée dans ton compte en ligne et reste disponible hors connexion sur cet appareil.":"Les données restent dans ce navigateur. Pour changer d’appareil, utilise « Exporter ma progression » dans ton tableau de bord puis « Importer » ici."}</p>
  <details><summary>Importer une sauvegarde</summary><input type="file" id="imp" accept=".json,application/json"><div class="err" id="ie"></div></details></div>`;
  $("#sw").onclick=()=>{if(mode==="new"&&!has&&!API){document.querySelector("details").open=true}else authView(mode==="new"?"login":"new")};
  $("#imp").onchange=importFile;
+ if($("#fg"))$("#fg").onclick=e=>{e.preventDefault();resetView()};
  $("#af").onsubmit=async e=>{e.preventDefault();
   const u=$("#u").value.trim().toLowerCase(),pw=$("#pw").value,er=$("#ae");
-  if(!/^[a-z0-9._-]{3,32}$/.test(u)){er.textContent="Identifiant : 3 à 32 caractères (lettres, chiffres, . _ -).";return}
+  if(!USER_RE.test(u)){er.textContent=USER_MSG;return}
   const us=sget("p2.users",{});
   if(mode==="new"&&pw!==$("#pw2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
   if(API){
    er.textContent="";const btn=e.submitter||$("#af button[type=submit]");btn.disabled=true;
    const r=await api(mode==="new"?"/api/register":"/api/login",{method:"POST",body:{username:u,password:pw}});btn.disabled=false;
-   if(r.ok){const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);sset("p2.tok."+u,r.j.token);
-    user=u;sset("p2.session",u);loadP();saveP(true);start();pull();return}
+   if(r.ok){if(r.j.recovery_code)codeView(r.j.recovery_code,"Compte créé",()=>enter(u,pw,r.j));else await enter(u,pw,r.j);return}
    if(r.status){er.textContent=r.j.error||"Erreur ("+r.status+").";return}
    if(mode==="new"||!us[u]){er.textContent="Serveur injoignable. Vérifie ta connexion internet.";return}
    // hors ligne : on retombe sur le compte local déjà connu de cet appareil
@@ -709,9 +742,16 @@ function dash(){
  <div class="cards">${[["1","Comprendre","Lis les 12 cours dans l’ordre et fais le quiz de chaque chapitre juste après.",read>=THEMES.length],["2","Mémoriser","Fiches et mnémos, puis flashcards chaque jour (10 min suffisent).",cardBox()>.4],["3","S’entraîner","Quiz mélangés et points faibles jusqu’à dépasser 70 % partout.",ms.every(x=>x[1]>=70)],["4","Se tester","Examens blancs chronométrés : vise 42/60 ou plus deux fois de suite.",ex.slice(-2).length===2&&ex.slice(-2).every(e=>e.score>=42)]].map(s=>`<div class="tile"><h3>${s[0]}. ${s[1]} ${s[3]?'<span style="color:var(--ok)">✓</span>':""}</h3><div class="small">${s[2]}</div></div>`).join("")}</div>
  <h2>Historique des examens blancs</h2>
  ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th><th>Durée</th></tr>${ex.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td><b>${e.score}/60</b></td><td style="color:${e.score>=36?"var(--ok)":"var(--red)"}">${e.score>=36?"Réussi":"Échoué"}</td><td>${Math.round(e.sec/60)} min</td></tr>`).join("")}</table></div>`:`<p class="mut">Aucun examen blanc pour l’instant. Conseil : passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
+ ${API&&tok()?`<h2>Mon compte</h2><p class="small mut" style="margin-top:-4px">Connecté en tant que <b>${esc(user)}</b>.</p>
+ <div class="grid2"><form id="cpf" class="tile"><h3>Changer mon mot de passe</h3><label for="c0">Mot de passe actuel</label><input id="c0" type="password" autocomplete="current-password" required><label for="c1">Nouveau mot de passe</label><input id="c1" type="password" autocomplete="new-password" required minlength="6"><div class="err" id="ce"></div><button class="pri" type="submit">Enregistrer</button></form>
+ <form id="rcf" class="tile"><h3>Nouveau code de secours</h3><p class="small">Si tu as perdu ton code, génère-en un nouveau. L’ancien ne fonctionnera plus.</p><label for="r0">Mot de passe actuel</label><input id="r0" type="password" autocomplete="current-password" required><div class="err" id="rce"></div><button type="submit">Générer un code</button></form></div>`:""}
  <h2>Ma progression</h2>
  <div class="row"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
  <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p>`;
+ if($("#cpf"))$("#cpf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/password",{method:"POST",token:tok(),body:{current:$("#c0").value,password:$("#c1").value}});const m=$("#ce");
+  if(r.ok){const us=sget("p2.users",{}),salt=Math.random().toString(36).slice(2);us[user]={salt,h:await hash($("#c1").value,salt)};sset("p2.users",us);m.style.color="var(--ok)";m.textContent="Mot de passe modifié.";e.target.reset()}else{m.style.color="";m.textContent=r.j.error||"Serveur injoignable."}};
+ if($("#rcf"))$("#rcf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/recovery",{method:"POST",token:tok(),body:{current:$("#r0").value}});
+  if(r.ok)codeView(r.j.recovery_code,"Nouveau code de secours",()=>{start()});else $("#rce").textContent=r.j.error||"Serveur injoignable."};
  $("#rs").onclick=e=>{const b=e.target;if(b.dataset.c){P=blank();saveP();dash()}else{b.dataset.c=1;b.textContent="Confirmer : tout effacer ?";b.classList.add("red")}};
 }
 window.__exp=exportProg;

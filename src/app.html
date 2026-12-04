@@ -1,0 +1,411 @@
+<meta charset="utf-8">
+<title>Révision PRINCE2 7</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study tool used daily
+   IDEA a Swiss railway timetable: big numerals, strict rules, red signal for what matters
+   PICTURE the readiness board: projected exam score as a huge numeral + one bar per theme against the 60 % line
+   COLOUR white ground, black ink, signal red #e4002b, one grey; night #0e0e0e
+   TYPE Archivo wide 800 for titles and figures, Archivo for text
+   LAYOUT laptop: top bar + content up to 1100px; phone: bar, horizontal tab scroller, single column */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--ok:light-dark(#0a7a3b,#3ccf7b);--okbg:light-dark(#e7f5ec,#10291b);--kobg:light-dark(#fde8ec,#2e1016)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:4px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-stretch:118%;font-size:20px;letter-spacing:-.02em}
+.logo b{color:var(--red)}
+.who{margin-left:auto;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav.tabs a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:4px solid transparent;margin-bottom:-4px}
+nav.tabs a.on{border-color:var(--red)}
+main{padding-block:28px 64px}
+h1{font-weight:850;font-stretch:115%;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:800;font-stretch:110%;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:28px 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+h4{font-size:16px;margin:18px 0 6px}
+p.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
+button,.btn{font:inherit;font-weight:650;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;border-radius:0}
+button:hover{background:var(--soft)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{background:var(--red);border-color:var(--red)}
+button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%;border-radius:0}
+label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.card{border-top:3px solid var(--ink);padding:14px 0}
+.tile{border:1px solid var(--line);padding:16px;background:var(--bg)}
+.tile.click{cursor:pointer}
+.tile.click:hover{border-color:var(--ink)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.big{font-weight:900;font-stretch:120%;font-size:clamp(64px,12vw,120px);line-height:.9;letter-spacing:-.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:16px}
+.kpi b{display:block;font-weight:850;font-stretch:115%;font-size:30px;line-height:1.1}
+.kpi span{font-size:14px;color:var(--mut)}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.trow{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;cursor:pointer;padding:4px 0}
+.trow:hover .tn{text-decoration:underline}
+.track{position:relative;height:18px;background:var(--soft)}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.fill.low{background:var(--red)}
+.pass{position:absolute;top:-4px;bottom:-4px;left:60%;width:2px;background:var(--red)}
+.pct{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:28px}
+.next{border-left:6px solid var(--red);padding:12px 16px;background:var(--soft);margin-top:18px}
+.lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.lesson th{border-bottom:2px solid var(--ink)}
+.scroll{overflow-x:auto}
+.tip{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft)}
+.lesson{max-width:78ch}
+.side{display:grid;grid-template-columns:minmax(12em,15em) minmax(0,1fr);gap:28px}
+.toc a{display:block;padding:8px 10px;color:var(--ink);text-decoration:none;border-left:3px solid var(--line);font-size:15px}
+.toc a.on{border-color:var(--red);font-weight:700}
+.toc a .chk{color:var(--ok);float:right}
+.flash{border:2px solid var(--ink);min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;cursor:pointer;font-size:clamp(19px,2.6vw,24px);line-height:1.35;font-weight:600;position:relative}
+.flash .tag{position:absolute;top:10px;left:12px;font-size:13px;color:var(--mut);font-weight:500}
+.flash.back{background:var(--ink);color:var(--bg)}
+.flash.back .tag{color:inherit;opacity:.7}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500;border-width:1px;border-color:var(--line);padding:12px 14px}
+.opt:hover{border-color:var(--ink)}
+.opt.sel{border:2px solid var(--ink);font-weight:700}
+.opt.good{background:var(--okbg);border:2px solid var(--ok)}
+.opt.bad{background:var(--kobg);border:2px solid var(--red)}
+.opt .l{display:inline-block;width:1.6em;font-weight:800}
+.expl{padding:12px 14px;background:var(--soft);border-left:4px solid var(--ink);margin-top:10px}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:6px}
+.qtext{font-size:20px;font-weight:650;line-height:1.35;margin:4px 0 12px}
+.timer{font-weight:850;font-stretch:115%;font-variant-numeric:tabular-nums;font-size:28px}
+.timer.warn{color:var(--red)}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:16px}
+.navq button{min-height:38px;padding:0;font-size:13px;border-width:1px;border-color:var(--line)}
+.navq button.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.navq button.flag{outline:3px solid var(--red);outline-offset:-3px}
+.navq button.cur{border:2px solid var(--red)}
+.prog{height:6px;background:var(--soft);margin:8px 0 16px}
+.prog i{display:block;height:100%;background:var(--red)}
+.mn{border-top:3px solid var(--red);padding-top:10px}
+.mn h3{font-size:16px}
+.verdict{font-weight:900;font-stretch:118%;font-size:clamp(28px,5vw,40px)}
+.verdict.ok{color:var(--ok)}
+.verdict.ko{color:var(--red)}
+.auth{max-width:420px;margin:6vh auto 0}
+.err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:8px}
+.hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.hist{border-collapse:collapse;width:100%;font-size:15px}
+details summary{cursor:pointer;font-weight:650;padding:6px 0}
+footer{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--mut)}
+@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who span{display:none}}
+@media(max-width:760px){.hero,.side{grid-template-columns:minmax(0,1fr)}.toc{display:flex;overflow-x:auto;gap:4px}.toc a{flex:none;border-left:0;border-bottom:3px solid var(--line)}.toc a.on{border-color:var(--red)}.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:14px}.qtext{font-size:18px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+</style>
+
+<header class="top"><div class="wrap">
+ <div class="bar"><div class="logo">PRINCE2 <b>7</b><span class="lsub"> Foundation · révision</span></div><div class="who" id="who"></div></div>
+ <nav class="tabs" id="tabs" hidden></nav>
+</div></header>
+<main class="wrap" id="view"><p>Chargement…</p></main>
+<footer><div class="wrap">Outil de révision personnel. Questions et contenus rédigés pour cet outil, non officiels. PRINCE2® est une marque déposée de PeopleCert. Format d’examen : 60 questions, 60 minutes, réussite à 36/60 (60 %), livre fermé.</div></footer>
+
+<script>
+/*DATA*/
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TH=Object.fromEntries(THEMES.map(t=>[t.id,t]));
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const mem={};
+const sget=(k,d)=>{const v=store.get(k,undefined);return v===undefined?(k in mem?mem[k]:d):v};
+const sset=(k,v)=>{mem[k]=v;store.set(k,v)};
+
+async function hash(pw,salt){
+ const txt=salt+"|"+pw;
+ try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+ catch(e){let h=5381;for(const c of txt)h=(h*33^c.charCodeAt(0))>>>0;return "f"+h.toString(16)}
+}
+
+let user=sget("p2.session",null), P=null;
+const blank=()=>({read:{},cards:{},q:{},exams:[],days:[],created:today()});
+function loadP(){P=Object.assign(blank(),sget("p2.prog."+user,{}))}
+function saveP(){const d=today();if(!P.days.includes(d))P.days.push(d);sset("p2.prog."+user,P)}
+
+// ---------- AUTH ----------
+function authView(mode="login"){
+ $("#tabs").hidden=true;$("#who").innerHTML="";
+ const users=sget("p2.users",{});const has=Object.keys(users).length>0;
+ if(!has&&mode==="login")mode="new";
+ $("#view").innerHTML=`<div class="auth">
+ <h1>${mode==="new"?"Créer mon espace":"Connexion"}</h1>
+ <p class="lead">${mode==="new"?"Ton identifiant et ton mot de passe protègent ta progression sur cet appareil.":"Retrouve ta progression, tes flashcards et tes examens blancs."}</p>
+ <form id="af"><label for="u">Identifiant</label><input id="u" autocomplete="username" required minlength="3" maxlength="32">
+ <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${mode==="new"?"new-password":"current-password"}" required minlength="6">
+ ${mode==="new"?'<label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" autocomplete="new-password" required minlength="6">':""}
+ <div class="err" id="ae"></div>
+ <div class="row"><button class="pri" type="submit">${mode==="new"?"Créer mon compte":"Se connecter"}</button>
+ <button type="button" id="sw">${mode==="new"?(has?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div></form>
+ <p class="small mut" style="margin-top:24px">Les données restent dans ce navigateur. Pour changer d’appareil, utilise « Exporter ma progression » dans ton tableau de bord puis « Importer » ici.</p>
+ <details><summary>Importer une sauvegarde</summary><input type="file" id="imp" accept=".json,application/json"><div class="err" id="ie"></div></details></div>`;
+ $("#sw").onclick=()=>{if(mode==="new"&&!has){document.querySelector("details").open=true}else authView(mode==="new"?"login":"new")};
+ $("#imp").onchange=importFile;
+ $("#af").onsubmit=async e=>{e.preventDefault();
+  const u=$("#u").value.trim().toLowerCase(),pw=$("#pw").value,er=$("#ae");
+  if(!/^[a-z0-9._-]{3,32}$/.test(u)){er.textContent="Identifiant : 3 à 32 caractères (lettres, chiffres, . _ -).";return}
+  const us=sget("p2.users",{});
+  if(mode==="new"){
+   if(us[u]){er.textContent="Cet identifiant existe déjà.";return}
+   if(pw!==$("#pw2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
+   const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);
+  }else{
+   if(!us[u]||us[u].h!==await hash(pw,us[u].salt)){er.textContent="Identifiant ou mot de passe incorrect.";return}
+  }
+  user=u;sset("p2.session",u);loadP();saveP();start();
+ };
+}
+function importFile(e){
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.user||!d.account||!d.progress)throw 0;
+  const us=sget("p2.users",{});us[d.user]=d.account;sset("p2.users",us);sset("p2.prog."+d.user,d.progress);
+  $("#ie").textContent="Sauvegarde de « "+d.user+" » importée. Connecte-toi avec ton mot de passe.";setTimeout(()=>authView("login"),1200)}
+  catch(x){$("#ie").textContent="Fichier non reconnu."}};
+ r.readAsText(f);
+}
+async function exportProg(){
+ const d={app:"prince2-7-revision",user,account:sget("p2.users",{})[user],progress:P,date:today()};
+ const fn="prince2-progression-"+user+".json";
+ try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;if(dl){await dl.save({filename:fn,data:JSON.stringify(d)});return}}catch(e){return}
+ const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(d));a.download="prince2-progression-"+user+".json";document.body.appendChild(a);a.click();a.remove();
+}
+
+// ---------- MÉTRIQUES ----------
+const qStats=t=>{let ok=0,n=0;QUESTIONS.forEach((q,i)=>{if(t&&q[0]!==t)return;const s=P.q[i];if(s&&s.h&&s.h.length){const last=s.h.slice(-3);n+=last.length;ok+=last.filter(Boolean).length}});return{ok,n}};
+const qSeen=t=>QUESTIONS.filter((q,i)=>(!t||q[0]===t)&&P.q[i]).length;
+const cardBox=t=>{const cs=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);return cs.reduce((s,i)=>s+((P.cards[i]||{}).b||0),0)/(cs.length*5)};
+function mastery(t){
+ const s=qStats(t),tot=QUESTIONS.filter(q=>q[0]===t).length;
+ const acc=s.n?s.ok/s.n:0,cover=qSeen(t)/tot;
+ return Math.round(100*(0.55*acc*Math.min(1,cover*1.6)+0.25*cardBox(t)+0.2*(P.read[t]?1:0)));
+}
+function projected(){
+ const s=qStats();if(s.n<10)return null;
+ const ex=P.exams.slice(-3);const exAvg=ex.length?ex.reduce((a,e)=>a+e.score,0)/ex.length/60:null;
+ const acc=s.ok/s.n;return Math.round(60*(exAvg!=null?0.6*exAvg+0.4*acc:acc));
+}
+const due=()=>CARDS.map((c,i)=>i).filter(i=>{const c=P.cards[i];return !c||c.due<=today()});
+function streak(){let n=0,d=today();const set=new Set(P.days);if(!set.has(d))d=addDays(d,-1);while(set.has(d)){n++;d=addDays(d,-1)}return n}
+function weakIdx(){return QUESTIONS.map((q,i)=>i).filter(i=>{const s=P.q[i];if(!s||!s.h)return false;const l=s.h.slice(-2);return l.includes(false)})}
+function recordQ(i,ok){const s=P.q[i]||{h:[]};s.h.push(ok);if(s.h.length>6)s.h=s.h.slice(-6);P.q[i]=s}
+
+// ---------- NAVIGATION ----------
+const VIEWS=[["tableau","Tableau de bord"],["cours","Cours"],["fiches","Fiches & mnémos"],["flashcards","Flashcards"],["quiz","Quiz par thème"],["examen","Examen blanc"],["faibles","Points faibles"],["sources","Sources"]];
+let examState=null,stopTimer=null;
+function start(){
+ $("#tabs").hidden=false;
+ $("#who").innerHTML=`<span>${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;
+ $("#lo").onclick=()=>{if(examState&&!examState.done&&!confirmLeave())return;sset("p2.session",null);user=null;examState=null;authView("login")};
+ route();
+}
+function confirmLeave(){return examState&&examState.done?true:(examState.leaveOk=true)}
+function route(){
+ if(!user)return authView();
+ if(stopTimer){stopTimer();stopTimer=null}
+ let [v,arg]=(location.hash.slice(1)||"tableau").split("-");
+ if(!VIEWS.find(x=>x[0]===v))v="tableau";
+ $("#tabs").innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" class="${k===v?"on":""}">${n}</a>`).join("");
+ const on=$("#tabs a.on");if(on)on.parentNode.scrollLeft=on.offsetLeft-16;
+ ({tableau:dash,cours,fiches,flashcards,quiz,examen,faibles,sources})[v](arg);
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+// ---------- TABLEAU DE BORD ----------
+function dash(){
+ const pr=projected(),ms=THEMES.map(t=>[t,mastery(t.id)]),avg=Math.round(ms.reduce((a,b)=>a+b[1],0)/ms.length);
+ const weakest=ms.slice().sort((a,b)=>a[1]-b[1])[0][0];
+ const read=THEMES.filter(t=>P.read[t.id]).length,d=due().length,ex=P.exams;
+ let next;
+ if(read<THEMES.length){const t=THEMES.find(t=>!P.read[t.id]);next=`Lis le cours <b>${esc(t.nom)}</b>, puis fais son quiz.`+`<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='cours-${t.id}'">Ouvrir le cours</button></div>`}
+ else if(d>15)next=`Tu as <b>${d} flashcards</b> à revoir aujourd’hui.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='flashcards'">Réviser maintenant</button></div>`;
+ else if(!ex.length||pr==null||pr<40)next=`Renforce ton point le plus faible : <b>${esc(weakest.nom)}</b>.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='quiz-${weakest.id}'">Quiz ${esc(weakest.court)}</button></div>`;
+ else next=`Tu es prêt pour un examen blanc complet en conditions réelles.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='examen'">Lancer l’examen blanc</button></div>`;
+ $("#view").innerHTML=`
+ <div class="hero"><div>
+  <h1>Bonjour ${esc(user)}</h1>
+  <p class="mut small" style="margin:0">Score projeté à l’examen</p>
+  <div class="big" style="color:${pr!=null&&pr>=36?"var(--ok)":"var(--ink)"}">${pr==null?"—":pr}<span style="font-size:.3em;letter-spacing:0">/60</span></div>
+  <p class="small mut">${pr==null?"Réponds à au moins 10 questions pour obtenir une projection.":pr>=36?"Au-dessus du seuil de réussite (36). Continue à consolider.":"Seuil de réussite : 36/60. Encore "+(36-pr)+" points à gagner."}</p>
+  <div class="next">${next}</div>
+ </div><div>
+  <h2 style="margin-top:0">Maîtrise par thème</h2>
+  <p class="small mut" style="margin-top:-6px">Combine cours lu, quiz (3 dernières réponses) et flashcards. Trait rouge : seuil de 60 %.</p>
+  <div class="board">${ms.map(([t,m])=>`<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${m<60?"low":""}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${m}%</span></div>`).join("")}</div>
+ </div></div>
+ <div class="kpis">
+  <div class="kpi"><b>${avg}%</b><span>maîtrise moyenne</span></div>
+  <div class="kpi"><b>${read}/${THEMES.length}</b><span>cours lus</span></div>
+  <div class="kpi"><b>${d}</b><span>flashcards à revoir</span></div>
+  <div class="kpi"><b>${qSeen()}/${QUESTIONS.length}</b><span>questions vues</span></div>
+  <div class="kpi"><b>${streak()} j</b><span>série de révision</span></div>
+  <div class="kpi"><b>${ex.length}</b><span>examens blancs</span></div>
+ </div>
+ <h2>Parcours conseillé</h2>
+ <div class="cards">${[["1","Comprendre","Lis les 12 cours dans l’ordre et fais le quiz de chaque chapitre juste après.",read>=THEMES.length],["2","Mémoriser","Fiches et mnémos, puis flashcards chaque jour (10 min suffisent).",cardBox()>.4],["3","S’entraîner","Quiz mélangés et points faibles jusqu’à dépasser 70 % partout.",ms.every(x=>x[1]>=70)],["4","Se tester","Examens blancs chronométrés : vise 42/60 ou plus deux fois de suite.",ex.slice(-2).length===2&&ex.slice(-2).every(e=>e.score>=42)]].map(s=>`<div class="tile"><h3>${s[0]}. ${s[1]} ${s[3]?'<span style="color:var(--ok)">✓</span>':""}</h3><div class="small">${s[2]}</div></div>`).join("")}</div>
+ <h2>Historique des examens blancs</h2>
+ ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th><th>Durée</th></tr>${ex.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td><b>${e.score}/60</b></td><td style="color:${e.score>=36?"var(--ok)":"var(--red)"}">${e.score>=36?"Réussi":"Échoué"}</td><td>${Math.round(e.sec/60)} min</td></tr>`).join("")}</table></div>`:`<p class="mut">Aucun examen blanc pour l’instant. Conseil : passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
+ <h2>Ma progression</h2>
+ <div class="row"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
+ <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p>`;
+ $("#rs").onclick=e=>{const b=e.target;if(b.dataset.c){P=blank();saveP();dash()}else{b.dataset.c=1;b.textContent="Confirmer : tout effacer ?";b.classList.add("red")}};
+}
+window.__exp=exportProg;
+
+// ---------- COURS ----------
+function cours(t){
+ t=TH[t]?t:THEMES[0].id;const i=THEMES.findIndex(x=>x.id===t),nx=THEMES[i+1];
+ $("#view").innerHTML=`<div class="side"><nav class="toc">${THEMES.map((x,k)=>`<a href="#cours-${x.id}" class="${x.id===t?"on":""}">${k+1}. ${esc(x.court)}${P.read[x.id]?'<span class="chk"> ✓</span>':""}</a>`).join("")}</nav>
+ <article><p class="mut small" style="margin:0">Cours ${i+1} / ${THEMES.length}</p><h1>${esc(TH[t].nom)}</h1>
+ <div class="lesson scroll">${FICHES[t]}</div>
+ <h2>Vérifie ta compréhension</h2>
+ <div class="row"><button class="pri" id="mr">${P.read[t]?"Lu ✓":"Marquer comme lu"}</button><button onclick="location.hash='quiz-${t}'">Quiz de ce chapitre</button><button onclick="location.hash='fiches-${t}'">Fiche & mnémos</button>${nx?`<button onclick="location.hash='cours-${nx.id}'">Chapitre suivant →</button>`:""}</div></article></div>`;
+ const ta=document.querySelector(".toc a.on");if(ta)ta.parentNode.scrollLeft=ta.offsetLeft-16;
+ $("#mr").onclick=()=>{P.read[t]=true;saveP();cours(t)};
+}
+
+// ---------- FICHES & MNÉMOS ----------
+function fiches(t){
+ const list=TH[t]?[TH[t]]:THEMES;
+ $("#view").innerHTML=`<h1>Fiches de synthèse</h1><p class="lead">L’essentiel à retenir, les pièges fréquents à l’examen et les moyens mnémotechniques, thème par thème.</p>
+ ${TH[t]?`<p><a href="#fiches">← Toutes les fiches</a></p>`:""}
+ ${list.map(x=>{const r=RESUMES[x.id],m=MNEMOS.filter(z=>z[0]===x.id);return `<section class="card" style="margin-bottom:18px"><h2 style="margin-top:0">${esc(x.nom)}</h2>
+ <div class="grid2"><div><h4>À retenir</h4><ul>${r.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><h4>Pièges d’examen</h4><ul>${r.p.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>
+ <div>${m.length?m.map(z=>`<div class="mn" style="margin-bottom:12px"><h3>${esc(z[1])}</h3><div>${esc(z[2])}</div></div>`).join(""):'<p class="mut">Pas de mnémo spécifique : appuie-toi sur les pièges ci-contre.</p>'}</div></div>
+ <div class="row small"><a href="#cours-${x.id}">Relire le cours</a> · <a href="#quiz-${x.id}">Quiz</a></div></section>`}).join("")}`;
+}
+
+// ---------- FLASHCARDS (Leitner 5 boîtes) ----------
+const IV=[0,1,3,7,16,35];
+function flashcards(t){
+ const pool=t&&TH[t]?CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===t):due();
+ const deck=shuffle(pool).slice(0,25);let k=0,flip=false,done={ok:0,ko:0};
+ const draw=()=>{
+  if(!deck.length||k>=deck.length){$("#view").innerHTML=`<h1>Flashcards</h1>${deck.length?`<p class="lead">Session terminée : ${done.ok} sues, ${done.ko} à revoir.</p>`:`<p class="lead">Aucune carte à revoir aujourd’hui. Bravo !</p>`}${pick()}`;bindPick();saveP();return}
+  const i=deck[k],c=CARDS[i],b=(P.cards[i]||{}).b||0;
+  $("#view").innerHTML=`<h1>Flashcards</h1><div class="qhead"><span>${esc(TH[c[0]].court)} · boîte ${b}/5</span><span>${k+1} / ${deck.length}</span></div><div class="prog"><i style="width:${100*k/deck.length}%"></i></div>
+  <div class="flash ${flip?"back":""}" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><span class="tag">${flip?"Réponse":"Question · clique ou Espace pour retourner"}</span>${esc(flip?c[2]:c[1])}</div>
+  <div class="row" style="margin-top:14px;justify-content:center">${flip?`<button id="k0">Je ne savais pas</button><button id="k1">Hésitant</button><button class="pri" id="k2">Je savais</button>`:`<button class="pri" id="fl">Voir la réponse</button>`}</div>${pick()}`;
+  const f=()=>{flip=!flip;draw()};$("#fc").onclick=f;if($("#fl"))$("#fl").onclick=f;
+  const rate=r=>{const s=P.cards[i]||{b:0};s.b=r===0?0:r===1?Math.max(1,s.b):Math.min(5,s.b+1);s.due=addDays(today(),IV[s.b]);P.cards[i]=s;r===2?done.ok++:done.ko++;if(r===0)deck.push(i);k++;flip=false;saveP();draw()};
+  if(flip){$("#k0").onclick=()=>rate(0);$("#k1").onclick=()=>rate(1);$("#k2").onclick=()=>rate(2)}
+  bindPick();
+ };
+ document.onkeydown=e=>{if(!location.hash.startsWith("#flashcards"))return;if(e.key===" "&&$("#fc")){e.preventDefault();flip=!flip;draw()}if(flip&&["1","2","3"].includes(e.key))$("#k"+(+e.key-1)).click()};
+ const pick=()=>`<h2>Choisir un paquet</h2><div class="row"><button data-t="">À revoir aujourd’hui (${due().length})</button>${THEMES.map(x=>`<button data-t="${x.id}">${esc(x.court)}</button>`).join("")}</div><p class="small mut">Répétition espacée : une carte sue passe à la boîte suivante (revue dans 1, 3, 7, 16 puis 35 jours). Raccourcis : Espace pour retourner, 1/2/3 pour noter.</p>`;
+ const bindPick=()=>document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const v=b.dataset.t;if(location.hash==="#flashcards"+(v?"-"+v:""))flashcards(v);else location.hash="flashcards"+(v?"-"+v:"")});
+ draw();
+}
+
+// ---------- QUIZ (correction immédiate) ----------
+function runQuiz(idx,title,back){
+ const qs=idx.map(i=>({i,o:shuffle([0,1,2,3])}));let k=0,score=0,answered=false;
+ const draw=()=>{
+  if(k>=qs.length){$("#view").innerHTML=`<h1>${esc(title)}</h1><div class="big">${score}<span style="font-size:.3em">/${qs.length}</span></div><p class="lead">${score/qs.length>=.6?"Au-dessus du seuil de 60 %.":"Sous le seuil de 60 % : relis la fiche du thème puis recommence."}</p><div class="row"><button class="pri" id="again">Recommencer</button><button onclick="location.hash='${back}'">Retour</button><button onclick="location.hash='tableau'">Tableau de bord</button></div>`;$("#again").onclick=()=>runQuiz(shuffle(idx),title,back);return}
+  const q=qs[k],Q=QUESTIONS[q.i];
+  $("#view").innerHTML=`<h1 style="font-size:28px">${esc(title)}</h1><div class="qhead"><span>${esc(TH[Q[0]].court)}</span><span>Question ${k+1} / ${qs.length} · score ${score}</span></div><div class="prog"><i style="width:${100*k/qs.length}%"></i></div>
+  <div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt" data-o="${o}"><span class="l">${"ABCD"[n]}</span>${esc(Q[2][o])}</button>`).join("")}<div id="fb"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const o=+b.dataset.o,ok=o===Q[3];if(ok)score++;recordQ(q.i,ok);saveP();
+   document.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.o===Q[3])x.classList.add("good");else if(x===b)x.classList.add("bad")});
+   $("#fb").innerHTML=`<div class="expl"><b style="color:${ok?"var(--ok)":"var(--red)"}">${ok?"Correct.":"Incorrect."}</b> ${esc(Q[4])} <a href="#cours-${Q[0]}" class="small">Revoir le cours</a></div><div class="row" style="margin-top:12px"><button class="pri" id="nx">${k+1<qs.length?"Question suivante":"Voir le résultat"}</button></div>`;$("#nx").focus();$("#nx").onclick=()=>{k++;answered=false;draw()}});
+ };draw();
+}
+function quiz(t){
+ if(TH[t]){const idx=shuffle(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i][0]===t)).slice(0,10);return runQuiz(idx,"Quiz : "+TH[t].court,"quiz")}
+ $("#view").innerHTML=`<h1>Quiz par thème</h1><p class="lead">10 questions avec correction et explication immédiates. Les options sont mélangées à chaque passage.</p>
+ <div class="cards">${THEMES.map(x=>{const s=qStats(x.id),n=QUESTIONS.filter(q=>q[0]===x.id).length;return `<div class="tile click" onclick="location.hash='quiz-${x.id}'"><h3>${esc(x.court)}</h3><div class="small mut">${n} questions · vues ${qSeen(x.id)} · réussite ${s.n?Math.round(100*s.ok/s.n)+" %":"—"}</div></div>`}).join("")}
+ <div class="tile click" onclick="window.__mix()"><h3>Mélange de tous les thèmes</h3><div class="small mut">20 questions au hasard</div></div></div>`;
+}
+window.__mix=()=>runQuiz(shuffle(QUESTIONS.map((q,i)=>i)).slice(0,20),"Quiz mélangé","quiz");
+
+// ---------- EXAMEN BLANC ----------
+function pickExam(){
+ const by={};QUESTIONS.forEach((q,i)=>(by[q[0]]=by[q[0]]||[]).push(i));
+ let sel=[];const N=60,tot=QUESTIONS.length;
+ THEMES.forEach(t=>{const a=shuffle(by[t.id]||[]);sel=sel.concat(a.slice(0,Math.floor(N*a.length/tot)))});
+ const rest=shuffle(QUESTIONS.map((q,i)=>i).filter(i=>!sel.includes(i)));sel=sel.concat(rest.slice(0,N-sel.length));
+ return shuffle(sel);
+}
+function examen(){
+ if(!examState){const sv=sget("p2.exam."+user,null);if(sv&&!sv.done)examState=sv}
+ if(examState&&!examState.done)return examRun();
+ $("#view").innerHTML=`<h1>Examen blanc</h1><p class="lead">Conditions réelles de la certification PRINCE2 7 Foundation.</p>
+ <div class="kpis" style="margin-bottom:24px"><div class="kpi"><b>60</b><span>questions à choix multiple</span></div><div class="kpi"><b>60 min</b><span>chronométrées</span></div><div class="kpi"><b>36/60</b><span>pour réussir (60 %)</span></div><div class="kpi"><b>0</b><span>document autorisé</span></div></div>
+ <div class="next">Pas de correction pendant l’épreuve. Tu peux marquer des questions pour y revenir. Le résultat détaillé par thème s’affiche à la fin. Questions tirées dans une banque de ${QUESTIONS.length} questions originales, réparties sur tous les thèmes.</div>
+ <div class="row" style="margin-top:18px"><button class="pri" id="go">Commencer l’examen</button></div><p class="small mut">Si tu fermes la page, l’examen reprend où tu l’as laissé, chrono compris.</p>`;
+ $("#go").onclick=()=>{examState={qs:pickExam().map(i=>({i,o:shuffle([0,1,2,3]),a:null,f:false})),k:0,t0:Date.now(),dur:3600e3,done:false};examRun()};
+}
+function examRun(){
+ const S=examState;
+ const left=()=>Math.max(0,S.dur-(Date.now()-S.t0));
+ const fmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+ const draw=()=>{
+  sset("p2.exam."+user,S);
+  const q=S.qs[S.k],Q=QUESTIONS[q.i],na=S.qs.filter(x=>x.a!=null).length;
+  $("#view").innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:26px;margin:0">Examen blanc</h1><div class="timer" id="tm">${fmt(left())}</div></div>
+  <div class="qhead"><span>Question ${S.k+1} / 60</span><span>${na} répondues</span></div><div class="prog"><i style="width:${100*na/60}%"></i></div>
+  <div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt ${q.a===o?"sel":""}" data-o="${o}"><span class="l">${"ABCD"[n]}</span>${esc(Q[2][o])}</button>`).join("")}
+  <div class="row" style="margin-top:12px"><button id="pv" ${S.k?"":"disabled"}>← Précédente</button><button id="fg">${q.f?"Retirer le marquage":"Marquer pour revoir"}</button><button class="pri" id="nx" ${S.k<59?"":"disabled"}>Suivante →</button><button class="red" id="sb" style="margin-left:auto">Terminer</button></div>
+  <div class="navq">${S.qs.map((x,n)=>`<button data-n="${n}" class="${x.a!=null?"ans":""} ${x.f?"flag":""} ${n===S.k?"cur":""}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div><div id="cf"></div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.a=+b.dataset.o;draw()});
+  document.querySelectorAll(".navq button").forEach(b=>b.onclick=()=>{S.k=+b.dataset.n;draw()});
+  $("#pv").onclick=()=>{S.k--;draw()};$("#nx").onclick=()=>{S.k++;draw()};$("#fg").onclick=()=>{q.f=!q.f;draw()};
+  $("#sb").onclick=()=>{const r=60-na,fl=S.qs.filter(x=>x.f).length;$("#cf").innerHTML=`<div class="next">${r?`<b>${r} question(s) sans réponse.</b> `:""}${fl?`${fl} marquée(s). `:""}Confirmer la remise de la copie ?<div class="row" style="margin-top:8px"><button class="red" id="ok">Oui, terminer</button><button id="no">Continuer l’examen</button></div></div>`;$("#ok").onclick=finish;$("#no").onclick=()=>$("#cf").innerHTML=""};
+ };
+ const iv=setInterval(()=>{const tm=$("#tm");if(!tm)return;const l=left();tm.textContent=fmt(l);tm.classList.toggle("warn",l<300e3);if(l<=0)finish()},1000);
+ stopTimer=()=>clearInterval(iv);
+ function finish(){
+  clearInterval(iv);if(S.done)return;S.done=true;sset("p2.exam."+user,null);
+  const by={};let sc=0;S.qs.forEach(x=>{const Q=QUESTIONS[x.i],ok=x.a===Q[3];if(ok)sc++;recordQ(x.i,ok);const b=by[Q[0]]=by[Q[0]]||{ok:0,n:0};b.n++;if(ok)b.ok++});
+  P.exams.push({date:today(),score:sc,sec:Math.round((Date.now()-S.t0)/1000),by});saveP();
+  const pass=sc>=36;
+  $("#view").innerHTML=`<h1>Résultat de l’examen blanc</h1><div class="hero" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)"><div><div class="big">${sc}<span style="font-size:.3em">/60</span></div><div class="verdict ${pass?"ok":"ko"}">${pass?"Réussi":"Non réussi"}</div><p class="mut">${Math.round(100*sc/60)} % · seuil 60 % · ${Math.round((Date.now()-S.t0)/60000)} min</p></div>
+  <div><h2 style="margin-top:0">Par thème</h2><div class="board">${THEMES.filter(t=>by[t.id]).map(t=>{const b=by[t.id],m=Math.round(100*b.ok/b.n);return `<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${m<60?"low":""}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${b.ok}/${b.n}</span></div>`}).join("")}</div></div></div>
+  <div class="row" style="margin-top:18px"><button class="pri" onclick="location.hash='faibles'">Travailler mes erreurs</button><button id="nw">Nouvel examen</button></div>
+  <h2>Correction détaillée</h2>${S.qs.map((x,n)=>{const Q=QUESTIONS[x.i],ok=x.a===Q[3];return `<details ${ok?"":"open"} class="card"><summary><span style="color:${ok?"var(--ok)":"var(--red)"}">${ok?"✓":"✗"}</span> ${n+1}. ${esc(Q[1])}</summary><p>Ta réponse : <b>${x.a==null?"aucune":esc(Q[2][x.a])}</b><br>Bonne réponse : <b>${esc(Q[2][Q[3]])}</b></p><div class="expl">${esc(Q[4])}</div></details>`}).join("")}`;
+  $("#nw").onclick=()=>{examState=null;examen()};
+ }
+ if(left()<=0)finish();else draw();
+}
+
+// ---------- POINTS FAIBLES ----------
+function faibles(){
+ const w=weakIdx(),ms=THEMES.map(t=>[t,mastery(t.id)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
+ $("#view").innerHTML=`<h1>Points faibles</h1><p class="lead">Les questions ratées lors de tes deux dernières tentatives, et les thèmes les moins maîtrisés.</p>
+ <h2>Thèmes à renforcer</h2><div class="cards">${ms.map(([t,m])=>`<div class="tile"><h3>${esc(t.court)} · ${m} %</h3><div class="row small"><a href="#cours-${t.id}">Cours</a><a href="#fiches-${t.id}">Fiche</a><a href="#quiz-${t.id}">Quiz</a><a href="#flashcards-${t.id}">Flashcards</a></div></div>`).join("")}</div>
+ <h2>Questions à retravailler (${w.length})</h2>${w.length?`<div class="row"><button class="pri" id="rw">Refaire ces ${Math.min(w.length,20)} questions</button></div><ul style="margin-top:14px">${w.slice(0,40).map(i=>`<li>${esc(QUESTIONS[i][1])} <span class="mut small">(${esc(TH[QUESTIONS[i][0]].court)})</span></li>`).join("")}</ul>`:`<p class="mut">Rien pour l’instant : fais des quiz ou un examen blanc pour alimenter cette liste.</p>`}`;
+ if(w.length)$("#rw").onclick=()=>runQuiz(shuffle(w).slice(0,20),"Retravailler mes erreurs","faibles");
+}
+
+// ---------- SOURCES ----------
+function sources(){
+ $("#view").innerHTML=`<h1>Sources et méthode</h1><p class="lead">Le contenu suit la structure officielle de PRINCE2 7 (7 principes, 7 pratiques, 7 processus, 5 éléments intégrés). Les faits clés (format d’examen, procédures, types d’issues, nouveautés v7) ont été vérifiés sur les sources ci-dessous.</p>
+ <ul>${SOURCES.map(s=>`<li>${s[1]?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:esc(s[0])}</li>`).join("")}</ul>
+ <h2>Bon à savoir</h2><ul><li>Les ${QUESTIONS.length} questions sont originales : elles ne reprennent pas les examens officiels. Pour t’étalonner, fais aussi l’examen d’essai officiel fourni par ton organisme de formation.</li><li>La terminologie française suit les usages courants des formations francophones ; à l’examen en français, les termes officiels peuvent légèrement différer (les termes anglais sont souvent donnés entre parenthèses ici).</li><li>Le manuel officiel <i>Managing Successful Projects with PRINCE2, 7th edition</i> reste la référence en cas de doute.</li></ul>`;
+}
+
+// ---------- BOOT ----------
+if(user&&sget("p2.users",{})[user]){loadP();start()}else{user=null;authView()}
+}
+</script>

@@ -105,7 +105,7 @@ label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .hist{border-collapse:collapse;width:100%;font-size:15px}
 details summary{cursor:pointer;font-weight:650;padding:6px 0}
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--mut)}
-@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who span{display:none}}
+@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who .un{display:none}}
 @media(max-width:760px){.hero,.side{grid-template-columns:minmax(0,1fr)}.toc{display:flex;overflow-x:auto;gap:4px}.toc a{flex:none;border-left:0;border-bottom:3px solid var(--line)}.toc a.on{border-color:var(--red)}.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:14px}.qtext{font-size:18px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
 </style>
@@ -117,6 +117,7 @@ footer{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:
 <main class="wrap" id="view"><p>Chargement…</p></main>
 <footer><div class="wrap">Outil de révision personnel. Questions et contenus rédigés pour cet outil, non officiels. PRINCE2® est une marque déposée de PeopleCert. Format d’examen : 60 questions, 60 minutes, réussite à 36/60 (60 %), livre fermé.</div></footer>
 
+<script src="config.js"></script>
 <script>
 /*DATA*/
 </script>
@@ -140,32 +141,65 @@ async function hash(pw,salt){
 }
 
 let user=sget("p2.session",null), P=null;
-const blank=()=>({read:{},cards:{},q:{},exams:[],days:[],created:today()});
+const blank=()=>({read:{},cards:{},q:{},exams:[],days:[],created:today(),updated:0});
 function loadP(){P=Object.assign(blank(),sget("p2.prog."+user,{}))}
-function saveP(){const d=today();if(!P.days.includes(d))P.days.push(d);sset("p2.prog."+user,P)}
+function saveP(local){const d=today();if(!P.days.includes(d))P.days.push(d);if(!local)P.updated=Date.now();sset("p2.prog."+user,P);if(!local)queuePush()}
+
+// ---------- SYNCHRONISATION CLOUD (Cloudflare Worker + D1) ----------
+const API=String(window.P2_API||"").replace(/\/+$/,"");
+let sync="local",pushT=null;
+const tok=()=>sget("p2.tok."+user,null);
+async function api(path,opt={}){
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),10000);
+ try{const r=await fetch(API+path,{method:opt.method||"GET",headers:Object.assign({"Content-Type":"application/json"},opt.token?{Authorization:"Bearer "+opt.token}:{}),body:opt.body?JSON.stringify(opt.body):undefined,signal:ctl.signal});
+  let j={};try{j=await r.json()}catch(e){}return{status:r.status,ok:r.ok,j}}
+ catch(e){return{status:0,ok:false,j:{}}}finally{clearTimeout(tm)}
+}
+function setSync(s){sync=s;const el=document.getElementById("sy");if(el){el.textContent={ok:"☁ Synchronisé",busy:"☁ Synchronisation…",off:"Hors ligne (enregistré ici)",exp:"Session expirée",local:""}[s]||"";el.style.color=s==="ok"?"var(--ok)":s==="exp"?"var(--red)":"var(--mut)"}}
+function queuePush(){if(!API||!tok())return;clearTimeout(pushT);setSync("busy");pushT=setTimeout(push,1500)}
+async function push(){const t=tok();if(!API||!t||!user)return;const r=await api("/api/progress",{method:"PUT",token:t,body:{data:P,updated_at:P.updated||Date.now()}});setSync(r.ok?"ok":r.status===401?"exp":"off")}
+async function pull(){
+ const t=tok();if(!API||!t)return setSync("local");setSync("busy");
+ const r=await api("/api/progress",{token:t});
+ if(!r.ok)return setSync(r.status===401?"exp":"off");
+ if(r.j.data&&(r.j.updated_at||0)>(P.updated||0)){P=Object.assign(blank(),r.j.data);P.updated=r.j.updated_at;saveP(true);route()}
+ else if((P.updated||0)>(r.j.updated_at||0))await push();
+ setSync("ok");
+}
+window.addEventListener("online",()=>{if(user&&API)pull()});
 
 // ---------- AUTH ----------
 function authView(mode="login"){
  $("#tabs").hidden=true;$("#who").innerHTML="";
  const users=sget("p2.users",{});const has=Object.keys(users).length>0;
- if(!has&&mode==="login")mode="new";
+ if(!has&&!API&&mode==="login")mode="new";
  $("#view").innerHTML=`<div class="auth">
  <h1>${mode==="new"?"Créer mon espace":"Connexion"}</h1>
- <p class="lead">${mode==="new"?"Ton identifiant et ton mot de passe protègent ta progression sur cet appareil.":"Retrouve ta progression, tes flashcards et tes examens blancs."}</p>
+ <p class="lead">${mode==="new"?(API?"Ton compte synchronise ta progression sur tous tes appareils.":"Ton identifiant et ton mot de passe protègent ta progression sur cet appareil."):"Retrouve ta progression, tes flashcards et tes examens blancs."}</p>
  <form id="af"><label for="u">Identifiant</label><input id="u" autocomplete="username" required minlength="3" maxlength="32">
  <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${mode==="new"?"new-password":"current-password"}" required minlength="6">
  ${mode==="new"?'<label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" autocomplete="new-password" required minlength="6">':""}
  <div class="err" id="ae"></div>
  <div class="row"><button class="pri" type="submit">${mode==="new"?"Créer mon compte":"Se connecter"}</button>
- <button type="button" id="sw">${mode==="new"?(has?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div></form>
- <p class="small mut" style="margin-top:24px">Les données restent dans ce navigateur. Pour changer d’appareil, utilise « Exporter ma progression » dans ton tableau de bord puis « Importer » ici.</p>
+ <button type="button" id="sw">${mode==="new"?(has||API?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div></form>
+ <p class="small mut" style="margin-top:24px">${API?"Ta progression est enregistrée dans ton compte en ligne et reste disponible hors connexion sur cet appareil.":"Les données restent dans ce navigateur. Pour changer d’appareil, utilise « Exporter ma progression » dans ton tableau de bord puis « Importer » ici."}</p>
  <details><summary>Importer une sauvegarde</summary><input type="file" id="imp" accept=".json,application/json"><div class="err" id="ie"></div></details></div>`;
- $("#sw").onclick=()=>{if(mode==="new"&&!has){document.querySelector("details").open=true}else authView(mode==="new"?"login":"new")};
+ $("#sw").onclick=()=>{if(mode==="new"&&!has&&!API){document.querySelector("details").open=true}else authView(mode==="new"?"login":"new")};
  $("#imp").onchange=importFile;
  $("#af").onsubmit=async e=>{e.preventDefault();
   const u=$("#u").value.trim().toLowerCase(),pw=$("#pw").value,er=$("#ae");
   if(!/^[a-z0-9._-]{3,32}$/.test(u)){er.textContent="Identifiant : 3 à 32 caractères (lettres, chiffres, . _ -).";return}
   const us=sget("p2.users",{});
+  if(mode==="new"&&pw!==$("#pw2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
+  if(API){
+   er.textContent="";const btn=e.submitter||$("#af button[type=submit]");btn.disabled=true;
+   const r=await api(mode==="new"?"/api/register":"/api/login",{method:"POST",body:{username:u,password:pw}});btn.disabled=false;
+   if(r.ok){const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);sset("p2.tok."+u,r.j.token);
+    user=u;sset("p2.session",u);loadP();saveP(true);start();pull();return}
+   if(r.status){er.textContent=r.j.error||"Erreur ("+r.status+").";return}
+   if(mode==="new"||!us[u]){er.textContent="Serveur injoignable. Vérifie ta connexion internet.";return}
+   // hors ligne : on retombe sur le compte local déjà connu de cet appareil
+  }
   if(mode==="new"){
    if(us[u]){er.textContent="Cet identifiant existe déjà.";return}
    if(pw!==$("#pw2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
@@ -173,7 +207,7 @@ function authView(mode="login"){
   }else{
    if(!us[u]||us[u].h!==await hash(pw,us[u].salt)){er.textContent="Identifiant ou mot de passe incorrect.";return}
   }
-  user=u;sset("p2.session",u);loadP();saveP();start();
+  user=u;sset("p2.session",u);loadP();saveP(true);start();if(API)setSync("off");
  };
 }
 function importFile(e){
@@ -215,11 +249,10 @@ const VIEWS=[["tableau","Tableau de bord"],["cours","Cours"],["fiches","Fiches &
 let examState=null,stopTimer=null;
 function start(){
  $("#tabs").hidden=false;
- $("#who").innerHTML=`<span>${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;
- $("#lo").onclick=()=>{if(examState&&!examState.done&&!confirmLeave())return;sset("p2.session",null);user=null;examState=null;authView("login")};
+ $("#who").innerHTML=`<span id="sy" class="small"></span><span class="un">${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;setSync(sync);
+ $("#lo").onclick=async()=>{if(stopTimer){stopTimer();stopTimer=null}clearTimeout(pushT);const t=tok();if(API&&t){await push();api("/api/logout",{method:"POST",token:t});sset("p2.tok."+user,null)}sset("p2.session",null);user=null;examState=null;setSync("local");authView("login")};
  route();
 }
-function confirmLeave(){return examState&&examState.done?true:(examState.leaveOk=true)}
 function route(){
  if(!user)return authView();
  if(stopTimer){stopTimer();stopTimer=null}
@@ -406,6 +439,6 @@ function sources(){
 }
 
 // ---------- BOOT ----------
-if(user&&sget("p2.users",{})[user]){loadP();start()}else{user=null;authView()}
+if(user&&sget("p2.users",{})[user]){loadP();start();if(API)pull()}else{user=null;authView()}
 }
 </script>

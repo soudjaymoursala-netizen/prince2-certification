@@ -14,7 +14,7 @@ Application web statique (un seul fichier `index.html`) pour préparer la certif
 2. Settings → Pages → Deploy from a branch → `main` / root.
 
 ## Modifier le contenu
-Tout le contenu est dans `src/data.js`. Reconstruire `index.html` : remplacer `/*DATA*/` dans `src/app.html` par le contenu de `src/data.js`.
+Le contenu est dans `src/data.js` (cours, fiches, questions, flashcards) et `src/lessons.js` (objectifs, compléments du programme officiel, exemple fil rouge, questions de rappel, résumés, questions et cartes ajoutées). Reconstruire `index.html` avec `python3 build.py`.
 
 Contenu rédigé pour cet outil, non officiel. PRINCE2® est une marque déposée de PeopleCert.
 

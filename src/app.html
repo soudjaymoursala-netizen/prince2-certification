@@ -1,168 +1,360 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Révision PRINCE2 7</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, study tool used daily
-   IDEA a pilot's pre-flight board: one readiness gauge, clear checkpoints, red signal only where action is needed
-   PICTURE a navy "readiness" band with the projected-score gauge (0–60, pass tick at 36) beside the next action
-   COLOUR cool off-white ground, white cards, navy #0f1f3d band, signal red #e4002b, green pass, amber in-between; night #0d0f12
-   TYPE Archivo wide 800 for titles and figures, Archivo for text
-   LAYOUT laptop: band, then 2 columns (mastery board | path + key figures); phone: single column, gauge first */
-:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0d0f12);--card:light-dark(#fff,#161a20);--ink:light-dark(#14161a,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e2e5eb,#262c35);--soft:light-dark(#eef0f4,#1d222a);--navy:#0f1f3d;--navy2:#1b3363;--red:#e4002b;--amber:light-dark(#c98a00,#f0b429);--ok:light-dark(#0a7a3b,#3ccf7b);--okbg:light-dark(#e7f5ec,#10291b);--kobg:light-dark(#fde8ec,#2e1016);--r:14px;--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
+/* VOICE  calm study companion, tutoie, encourage
+   IDEA   one clear next step per screen (Duolingo), one concept at a time (Brilliant), mastery made visible (Khan), course outline with checkmarks (Coursera)
+   COLOUR quiet off-white ground, white cards, one indigo action colour, green/amber/red only for feedback; PRINCE2 red kept for the logo badge
+   TYPE   Plus Jakarta Sans, 800 for titles and figures
+   LAYOUT laptop: top bar + left navigation + content column; phone: top bar + bottom tab bar, single column */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6f7fb,#0e1016);--card:light-dark(#fff,#171a22);--ink:light-dark(#161a26,#eceef4);--mut:light-dark(#5d6475,#9ba2b3);
+ --line:light-dark(#e6e8ef,#282c37);--soft:light-dark(#f1f2f7,#1f232d);
+ --pri:light-dark(#4f46e5,#8b85ff);--on:light-dark(#fff,#11121a);--pbg:light-dark(#eef0ff,#212048);
+ --ok:light-dark(#16a34a,#4ade80);--okbg:light-dark(#eaf8ef,#10291a);--ko:light-dark(#dc2626,#f87171);--kobg:light-dark(#fdeeee,#2e1517);
+ --warn:light-dark(#d97706,#fbbf24);--wbg:light-dark(#fff5e6,#2b2110);--brand:#e4002b;
+ --r:18px;--sh:0 1px 2px rgba(20,24,40,.04),0 6px 20px -8px rgba(20,24,40,.10);--top:64px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
-.bar{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-stretch:118%;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
-.logo b{background:var(--red);color:#fff;border-radius:7px;padding:0 7px;font-size:16px;line-height:24px}
-.lsub{font-weight:600;font-stretch:100%;color:var(--mut);font-size:15px;letter-spacing:0}
-.who{margin-left:auto;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}
-.who button{border-radius:999px}
-.who .un{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
-nav.tabs a{flex:none;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:999px}
-nav.tabs a:hover{background:var(--soft)}
-nav.tabs a.on{background:var(--ink);color:var(--card)}
-main{padding-block:28px 64px}
-h1{font-weight:850;font-stretch:112%;font-size:clamp(28px,4.2vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
-h2{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:30px 0 12px}
-h3{font-size:17px;margin:0 0 6px}
-h4{font-size:16px;margin:18px 0 6px}
-p.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
-a{color:inherit}
-button,.btn{font:inherit;font-weight:650;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s}
-button:hover{border-color:var(--ink)}
-button.pri{background:var(--ink);border-color:var(--ink);color:var(--card)}
-button.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
-button.red{background:var(--red);border-color:var(--red);color:#fff}
-button:disabled{opacity:.4;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;border-radius:10px}
-input:focus{border-color:var(--ink);outline:none}
-label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
-.tile{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--card);box-shadow:var(--sh)}
-.tile.click{cursor:pointer;transition:border-color .15s,transform .15s}
-.tile.click:hover{border-color:var(--ink);transform:translateY(-1px)}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-underline-offset:3px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- chrome ---------- */
+header.top{position:sticky;top:0;z-index:20;height:var(--top);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.bar{height:100%;display:flex;align-items:center;gap:12px;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo b{background:var(--brand);color:#fff;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:15px}
+.lsub{font-weight:600;color:var(--mut);font-size:14px;letter-spacing:0}
+.who{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+.who .av{width:34px;height:34px;border-radius:50%;background:var(--pbg);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.who .un{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
+.who #lo{min-height:38px;padding:6px 12px;font-size:14px;box-shadow:none;display:flex;gap:6px;align-items:center}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1360px;margin:0 auto}
+.shell.solo{grid-template-columns:minmax(0,1fr)}
+.snav{position:sticky;top:var(--top);height:calc(100vh - var(--top));padding:24px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.snav a{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;color:var(--mut);font-weight:650;font-size:15px;text-decoration:none;transition:background .15s,color .15s}
+.snav a:hover{background:var(--soft);color:var(--ink)}
+.snav a.on{background:var(--pbg);color:var(--pri)}
+.snav .sep{height:1px;background:var(--line);margin:10px 14px}
+.bnav{display:none}
+.content{padding:36px clamp(16px,4vw,48px) 0}
+main{max-width:1040px;margin:0 auto;padding-bottom:72px}
+footer{max-width:1040px;margin:0 auto;border-top:1px solid var(--line);padding:20px 0 28px;font-size:13px;color:var(--mut)}
+footer a{color:inherit}
+
+/* ---------- type ---------- */
+h1{font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.025em;margin:0 0 6px}
+h2{font-weight:750;font-size:20px;line-height:1.25;letter-spacing:-.015em;margin:36px 0 14px}
+h3{font-size:17px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+h4{font-size:16px;margin:20px 0 8px}
+.lead{color:var(--mut);margin:0 0 24px;max-width:62ch;font-size:16.5px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
 .mut{color:var(--mut)}
 .small{font-size:14px}
-.big{font-weight:900;font-stretch:120%;font-size:clamp(56px,10vw,96px);line-height:.9;letter-spacing:-.04em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:16px}
-.kpi b{display:block;font-weight:850;font-stretch:112%;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
-.kpi span{font-size:14px;color:var(--mut)}
-.board{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
-.trow{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px;cursor:pointer;padding:6px 8px;border-radius:8px}
-.trow:hover{background:var(--soft)}
-.track{position:relative;height:10px;background:var(--soft);border-radius:99px}
-.fill{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:99px;min-width:0}
-.fill.low{background:var(--red)}
-.fill.mid{background:var(--amber)}
-.pass{position:absolute;top:-4px;bottom:-4px;left:60%;width:2px;background:var(--ink);opacity:.35;border-radius:2px}
-.pct{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start}
-.next{border-left:5px solid var(--red);padding:14px 18px;background:var(--card);border-radius:var(--r);margin-top:18px;box-shadow:var(--sh)}
-.lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
-.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-.lesson th{border-bottom:2px solid var(--ink)}
-.lesson{max-width:80ch;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px 18px;box-shadow:var(--sh)}
+.ph{margin-bottom:24px}
+
+/* ---------- controls ---------- */
+button,.btn{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 20px;min-height:46px;border-radius:12px;cursor:pointer;box-shadow:0 2px 0 var(--line);transition:background .15s,border-color .15s,transform .05s,box-shadow .05s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{background:var(--soft)}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:none}
+button.pri,.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--pri) 62%,#000)}
+button.pri:hover,.btn.pri:hover{background:color-mix(in srgb,var(--pri) 90%,#fff)}
+button.red{background:var(--ko);border-color:var(--ko);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--ko) 62%,#000)}
+button.okb{background:var(--ok);border-color:var(--ok);color:var(--on);box-shadow:0 3px 0 color-mix(in srgb,var(--ok) 62%,#000)}
+button.ghost{border-color:transparent;background:transparent;box-shadow:none;color:var(--pri)}
+button.ghost:hover{background:var(--pbg)}
+button.wide{width:100%}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
+input,select{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 4px var(--pbg);outline:none}
+label{font-weight:650;font-size:14px;display:block;margin:16px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.err{color:var(--ko);font-weight:600;font-size:14px;min-height:1.4em;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:650;font-size:14px;text-decoration:none;cursor:pointer;min-height:38px;box-shadow:none}
+.chip:hover{border-color:var(--pri);background:var(--card)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:var(--on)}
+.chip.hl{background:var(--pbg);border-color:transparent;color:var(--pri)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--wbg);color:var(--warn)}.pill.ko{background:var(--kobg);color:var(--ko)}.pill.pri{background:var(--pbg);color:var(--pri)}
+details summary{cursor:pointer;font-weight:700;padding:4px 0;list-style:none;display:flex;align-items:center;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+
+/* ---------- surfaces ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh)}
+.card>h2:first-child,.card>.ch h2{margin-top:0}
+.ch{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ch h2{margin:0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh)}
+.tile.click,.click{cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tile.click:hover{border-color:var(--pri);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(79,70,229,.35)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.num{width:32px;height:32px;border-radius:10px;background:var(--pbg);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.num.ok{background:var(--ok);color:var(--on)}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--pbg);color:var(--pri)}
+.ico.ok{background:var(--okbg);color:var(--ok)}.ico.warn{background:var(--wbg);color:var(--warn)}.ico.ko{background:var(--kobg);color:var(--ko)}
+.bar2{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;position:relative}
+.bar2 i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.bar2 i.ok{background:var(--ok)}.bar2 i.mid{background:var(--warn)}.bar2 i.low{background:var(--ko)}
+.ring{position:relative;display:inline-grid;place-items:center;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:15px;margin:0}
 .scroll{overflow-x:auto}
-.tip{border-left:4px solid var(--red);padding:10px 14px;background:var(--soft);border-radius:0 10px 10px 0}
-.side{display:grid;grid-template-columns:minmax(12em,15em) minmax(0,1fr);gap:28px}
-.toc{position:sticky;top:120px;align-self:start}
-.toc a{display:block;padding:8px 12px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:15px;margin-bottom:2px}
-.toc a:hover{background:var(--soft)}
-.toc a.on{background:var(--card);box-shadow:var(--sh);font-weight:700;border-left:4px solid var(--red)}
-.toc a .chk{color:var(--ok);float:right}
-.flash{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;cursor:pointer;font-size:clamp(19px,2.6vw,24px);line-height:1.35;font-weight:600;position:relative}
-.flash .tag{position:absolute;top:12px;left:16px;font-size:13px;color:var(--mut);font-weight:500}
-.flash.back{background:var(--navy);border-color:var(--navy);color:#fff}
-.flash.back .tag{color:inherit;opacity:.7}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500;padding:13px 16px;background:var(--card)}
-.opt:hover{border-color:var(--ink)}
-.opt.sel{border:2px solid var(--ink);font-weight:700}
-.opt.good{background:var(--okbg);border:2px solid var(--ok)}
-.opt.bad{background:var(--kobg);border:2px solid var(--red)}
-.opt .l{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);font-weight:800;margin-right:10px;font-size:14px}
-.expl{padding:14px 16px;background:var(--card);border-left:4px solid var(--navy2);border-radius:0 10px 10px 0;margin-top:10px;box-shadow:var(--sh)}
-.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:6px}
-.qtext{font-size:20px;font-weight:650;line-height:1.35;margin:4px 0 12px}
-.timer{font-weight:850;font-stretch:115%;font-variant-numeric:tabular-nums;font-size:28px}
-.timer.warn{color:var(--red)}
-.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin-top:16px}
-.navq button{min-height:38px;padding:0;font-size:13px;border-radius:8px}
-.navq button.ans{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.navq button.flag{outline:3px solid var(--red);outline-offset:-3px}
-.navq button.cur{border:2px solid var(--red)}
-.prog{height:6px;background:var(--line);margin:8px 0 16px;border-radius:99px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--red);border-radius:99px}
-.mn{border-left:4px solid var(--red);padding:2px 0 2px 12px}
-.mn h3{font-size:16px}
-.verdict{font-weight:900;font-stretch:118%;font-size:clamp(28px,5vw,40px)}
-.verdict.ok{color:var(--ok)}
-.verdict.ko{color:var(--red)}
-.auth{max-width:460px;margin:5vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--sh)}
-.code{font:800 clamp(22px,6vw,30px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:18px;border:2px dashed var(--red);border-radius:12px;text-align:center;overflow-wrap:anywhere}
-.err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:8px}
-.hist td,.hist th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
-.hist{border-collapse:collapse;width:100%;font-size:15px}
-details summary{cursor:pointer;font-weight:650;padding:6px 0}
-footer{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--mut)}
-/* --- tableau de bord --- */
-.hello{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.rc{border-top:1px solid var(--line);padding:12px 0}
+.rc summary{font-weight:650}
+.exb{line-height:1.7}.exb p{margin:8px 0}
+.lesson .more{border-top:2px dashed var(--line);margin-top:28px}
+.obj{background:var(--pbg);border-color:transparent;box-shadow:none}
+.tip{padding:12px 16px;background:var(--pbg);border-radius:12px;color:var(--ink)}
+
+/* ---------- dashboard ---------- */
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .hello h1{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.hello .sub{color:var(--mut);font-size:15px}
-.band{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;box-shadow:0 10px 30px -12px rgba(15,31,61,.5)}
-.gauge{position:relative;width:200px;height:200px}
+.hello .sub{color:var(--mut);font-size:15px;text-transform:none}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center;background:linear-gradient(120deg,var(--pbg),var(--card) 70%);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.2vw,36px);box-shadow:var(--sh)}
+.gauge{position:relative;width:184px;height:184px}
 .gauge svg{width:100%;height:100%}
 .gauge .gv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.gauge .gn{font-weight:900;font-stretch:118%;font-size:58px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.gauge .gn small{font-size:20px;opacity:.7;font-weight:700;letter-spacing:0}
-.gauge .gl{font-size:13px;opacity:.75;margin-top:4px}
-.band .kick{font-size:13px;opacity:.75;font-weight:600;margin:0 0 6px}
-.band .msg{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.3;margin:0 0 14px}
-.band .sm{font-size:14px;opacity:.8;margin:0 0 16px}
-.band button.go{background:var(--red);border-color:var(--red);color:#fff}
-.band button.go:hover{background:#fff;color:var(--navy);border-color:#fff}
-.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
-.mini b{display:block;font-weight:850;font-stretch:112%;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
-.mini span{font-size:13px;opacity:.75}
-.dgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
-.card h2{margin:0 0 4px;font-size:19px}
-.card .hint{font-size:13px;color:var(--mut);margin:0 0 12px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gauge .gn{font-weight:800;font-size:52px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge .gn small{font-size:18px;color:var(--mut);font-weight:700;letter-spacing:0}
+.gauge .gl{font-size:13px;color:var(--mut);margin-top:6px;font-weight:600}
+.hero .msg{font-size:clamp(21px,2.4vw,27px);font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px}
+.hero .sm{color:var(--mut);margin:0 0 20px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.stat{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.stat b{display:block;font-weight:800;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:13px;color:var(--mut)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.stack{display:grid;gap:18px}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.chap{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.chap:hover{border-color:var(--pri);transform:translateY(-2px)}
+.chap .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chap h3{font-size:15px;margin:0;line-height:1.3}
+.chap .ft{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
+.chap .ft .bar2{flex:1}
 .steps{list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;position:relative}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:44px;bottom:-4px;width:2px;background:var(--line)}
-.steps .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--mut);font-size:15px}
-.steps li.done .dot{background:var(--ok);color:#fff}
-.steps li.cur .dot{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent)}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:9px 0;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:42px;bottom:-6px;width:2px;background:var(--line)}
+.steps .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--mut);font-size:14px}
+.steps li.done .dot{background:var(--ok);color:var(--on)}
+.steps li.cur .dot{background:var(--pri);color:var(--on);box-shadow:0 0 0 5px var(--pbg)}
 .steps b{display:block;font-size:15px}
 .steps span{font-size:14px;color:var(--mut)}
-.stack3{display:grid;gap:18px}
-.empty{color:var(--mut);font-size:15px;padding:6px 0}
-@media(max-width:980px){.band{grid-template-columns:auto minmax(0,1fr)}.band .minis{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who .un{display:none}.band{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.band .row{justify-content:center}.band .minis{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.gauge{width:170px;height:170px}.gauge .gn{font-size:48px}.card{padding:16px}.auth{padding:20px}}
-@media(max-width:760px){.hero,.side{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:4px}.toc a{flex:none}.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:14px;padding:6px 4px}.qtext{font-size:18px}.lesson{padding:4px 14px 14px}}
-@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}.gauge .arc{transition:stroke-dashoffset .8s ease}}
+.hist{border-collapse:collapse;width:100%;font-size:15px}
+.hist td,.hist th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.hist th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.links{display:grid;gap:4px}
+.links a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:650}
+.links a:hover{background:var(--soft)}
+.links a small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.links a .go{margin-left:auto;color:var(--mut)}
+
+/* ---------- course ---------- */
+.course{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:calc(var(--top) + 24px);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;box-shadow:var(--sh);max-height:calc(100vh - var(--top) - 48px);overflow-y:auto}
+.toc .th{padding:0 8px 12px}
+.toc .th b{display:block;font-size:15px}
+.toc .th .bar2{margin-top:8px}
+.toc a{display:flex;align-items:center;gap:10px;padding:8px;color:var(--ink);text-decoration:none;border-radius:10px;font-size:14.5px;font-weight:550}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--pbg);color:var(--pri);font-weight:750}
+.toc .n{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--mut);flex:none}
+.toc a.on .n{border-color:var(--pri);color:var(--pri)}
+.toc .n.ok{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.cnav{display:none}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px clamp(18px,3vw,36px) 28px;box-shadow:var(--sh);line-height:1.7;font-size:16.5px}
+.lesson h4{font-size:18px;font-weight:750;letter-spacing:-.01em;margin:28px 0 10px;padding-top:4px}
+.lesson ul,.lesson ol{padding-left:22px}
+.lesson li{margin:6px 0}
+.lesson li::marker{color:var(--pri)}
+.lesson b{font-weight:700}
+.lesson table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;margin:12px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;line-height:1.5}
+.lesson th{background:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.lesson th,.lesson td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.lesson tr:last-child td{border-bottom:0}
+@media(max-width:600px){.lesson table{display:block;overflow-x:auto;font-size:14px}.lesson th,.lesson td{padding:8px;min-width:7em}}
+.lesson .tip{margin:16px 0;border-left:4px solid var(--pri);border-radius:0 12px 12px 0}
+.endc{margin-top:20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;box-shadow:var(--sh)}
+.endc .tx{flex:1 1 240px}
+.endc .tx b{display:block;font-size:17px}
+
+/* ---------- fiches ---------- */
+.fiche{margin-bottom:18px}
+.fiche .fh{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.fiche .fh h2{margin:0;flex:1 1 200px;font-size:19px}
+.klist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.klist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
+.klist li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--okbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.trap{background:var(--wbg);border-radius:14px;padding:14px 16px;margin-top:16px}
+.trap b.h{display:flex;align-items:center;gap:8px;color:var(--warn);font-size:14px;margin-bottom:6px}
+.trap ul{margin:0;padding-left:20px}
+.trap li{margin:4px 0}
+.mn{background:var(--pbg);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.mn h3{font-size:14px;color:var(--pri);margin-bottom:4px}
+.mn div{font-size:15px}
+
+/* ---------- flashcards ---------- */
+.fwrap{max-width:720px;margin:0 auto}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.qtop .x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mut);text-decoration:none;flex:none}
+.qtop .x:hover{background:var(--soft)}
+.qtop .bar2{flex:1;height:12px}
+.qtop .cnt{font-weight:750;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flash{perspective:1400px;cursor:pointer;min-height:300px;display:grid}
+.flash .in{position:relative;display:grid;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flash.flipped .in{transform:rotateY(180deg)}
+.flash .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);padding:44px 32px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(19px,2.6vw,25px);line-height:1.4;font-weight:700;letter-spacing:-.01em;min-height:300px}
+.flash .back{transform:rotateY(180deg);background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600;font-size:clamp(17px,2.2vw,21px)}
+.flash .tag{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.rate button{flex-direction:column;gap:0;min-height:58px;line-height:1.2}
+.rate button small{font-weight:600;font-size:12px;opacity:.75}
+.rate .r0{color:var(--ko);border-color:color-mix(in srgb,var(--ko) 35%,var(--line))}
+.rate .r1{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,var(--line))}
+.kbd{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
+.deck{margin-top:40px}
+
+/* ---------- quiz ---------- */
+.qwrap{max-width:760px;margin:0 auto}
+.qtext{font-size:clamp(19px,2.3vw,23px);font-weight:750;line-height:1.4;letter-spacing:-.01em;margin:0 0 20px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 10px;font-weight:600;padding:14px 16px;min-height:60px;background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);justify-content:flex-start;line-height:1.4}
+.opt:hover{border-color:color-mix(in srgb,var(--pri) 50%,var(--line));background:var(--card)}
+.opt .l{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);font-weight:800;font-size:13px;color:var(--mut);flex:none}
+.opt.sel{border-color:var(--pri);background:var(--pbg);box-shadow:0 3px 0 var(--pri)}
+.opt.sel .l{border-color:var(--pri);background:var(--pri);color:var(--on)}
+.opt.good{border-color:var(--ok);background:var(--okbg);box-shadow:0 3px 0 var(--ok)}
+.opt.good .l{border-color:var(--ok);background:var(--ok);color:var(--on)}
+.opt.bad{border-color:var(--ko);background:var(--kobg);box-shadow:0 3px 0 var(--ko)}
+.opt.bad .l{border-color:var(--ko);background:var(--ko);color:var(--on)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:18px;padding:18px 20px;animation:up .25s ease}
+.fb.ok{background:var(--okbg)}.fb.ko{background:var(--kobg)}
+.fb .ft{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;margin-bottom:6px}
+.fb.ok .ft{color:var(--ok)}.fb.ko .ft{color:var(--ko)}
+.fb p{margin:0 0 14px}
+.fb .row{justify-content:space-between}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.res{text-align:center;max-width:560px;margin:24px auto 0}
+.res .ring{margin:8px auto 18px}
+.res .ring b{font-size:34px;letter-spacing:-.03em}
+.res .row{justify-content:center}
+.qcard{display:flex;gap:14px;align-items:center}
+.qcard .tx{flex:1}
+.qcard h3{font-size:16px;margin:0 0 2px}
+
+/* ---------- exam ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}
+.kpi b{display:block;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mut)}
+.rules{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px}
+.rules li{display:flex;gap:12px;align-items:flex-start}
+.etop{position:sticky;top:var(--top);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 0;margin:-12px 0 12px;display:flex;align-items:center;gap:14px}
+.etop .bar2{flex:1}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;font-size:16px;padding:6px 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);display:flex;gap:6px;align-items:center}
+.timer.warn{color:var(--ko);border-color:var(--ko);background:var(--kobg)}
+.ectl{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.ectl #sb{margin-left:auto}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:14px}
+.navq button{min-height:38px;padding:0;font-size:13px;border-radius:10px;box-shadow:none;border-width:1.5px}
+.navq button.ans{background:var(--pbg);color:var(--pri);border-color:transparent}
+.navq button.flag{background:var(--wbg);color:var(--warn);border-color:var(--warn)}
+.navq button.cur{border-color:var(--pri);border-width:2.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.board{display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:15px;cursor:pointer;padding:4px 6px;border-radius:10px}
+.trow:hover{background:var(--soft)}
+.trow .pct{font-weight:750;text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-weight:800;font-size:clamp(26px,4vw,34px);letter-spacing:-.02em}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.corr details{border-bottom:1px solid var(--line);padding:12px 0}
+.corr summary{font-weight:600}
+.corr summary .s{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:800;color:var(--on)}
+.expl{padding:12px 16px;background:var(--soft);border-radius:12px;margin-top:8px}
+.next{padding:16px 18px;background:var(--wbg);border-radius:14px;margin-top:16px}
+
+/* ---------- weak points ---------- */
+.wq{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.wq li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+
+/* ---------- auth ---------- */
+.authw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center;max-width:1000px;margin:4vh auto 0}
+.pitch h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;margin-bottom:12px}
+.pitch .lead{font-size:17px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.feat li{display:flex;gap:14px;align-items:center}
+.feat b{display:block}
+.feat span{font-size:14px;color:var(--mut)}
+.auth{max-width:460px;width:100%;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px -24px rgba(20,24,40,.25)}
+.auth h1{font-size:26px}
+.auth .lead{font-size:15px;margin-bottom:8px}
+.auth form .pri{width:100%;margin-top:18px}
+.auth .alt{text-align:center;margin-top:18px;font-size:14.5px;color:var(--mut)}
+.auth .alt button{min-height:auto;padding:0 2px;box-shadow:none;border:0;background:none;color:var(--pri);font-size:inherit}
+.auth .alt button:hover{text-decoration:underline}
+.auth details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.auth details input{margin-top:10px}
+.solo .content main{max-width:1000px}
+.code{font:800 clamp(22px,6vw,30px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:18px;border:2px dashed var(--pri);background:var(--pbg);border-radius:14px;text-align:center;overflow-wrap:anywhere}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){.stats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}.course{grid-template-columns:minmax(0,1fr)}.toc{display:none}.cnav{display:flex;gap:8px;align-items:center;margin-bottom:16px}.cnav select{flex:1}.cnav button{min-width:46px;padding:0}}
+@media(max-width:900px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .snav{display:none}
+ .bnav:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom,0px))}
+ .bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:700;color:var(--mut);text-decoration:none;border-radius:12px}
+ .bnav a.on{color:var(--pri)}
+ .bnav a.on svg{background:var(--pbg);border-radius:10px;padding:3px;width:34px;height:26px}
+ .bnav a svg{width:22px;height:22px;padding:2px}
+ .content{padding-top:24px}
+ body.nav main{padding-bottom:40px}
+ body.nav footer{padding-bottom:96px}
+ .lsub,.who .un{display:none}
+ .authw{grid-template-columns:minmax(0,1fr);margin-top:0}
+ .pitch .feat{display:none}
+ .pitch{text-align:left}
+}
+@media(max-width:600px){
+ :root{--top:58px}
+ .hero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .hero .row{justify-content:center}
+ .gauge{width:164px;height:164px}.gauge .gn{font-size:44px}
+ .stat{padding:12px;gap:10px}.stat .ico{width:34px;height:34px}.stat b{font-size:19px}
+ .card{padding:18px}.auth{padding:22px}
+ .chaps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .chap{padding:12px}
+ .trow{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3em;font-size:14px}
+ .rate button{padding:8px 6px;font-size:14px}
+ .ectl #sb{margin-left:0}
+ .flash .face{padding:44px 20px;min-height:260px}
+ .who #lo span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<header class="top"><div class="wrap">
- <div class="bar"><div class="logo">PRINCE2 <b>7</b><span class="lsub"> Foundation · révision</span></div><div class="who" id="who"></div></div>
- <nav class="tabs" id="tabs" hidden></nav>
-</div></header>
-<main class="wrap" id="view"><p>Chargement…</p></main>
-<footer><div class="wrap">Outil de révision personnel. Questions et contenus rédigés pour cet outil, non officiels. PRINCE2® est une marque déposée de PeopleCert. Format d’examen : 60 questions, 60 minutes, réussite à 36/60 (60 %), livre fermé.</div></footer>
-
+<header class="top"><div class="bar"><a class="logo" href="#tableau">PRINCE2 <b>7</b><span class="lsub">Foundation</span></a><div class="who" id="who"></div></div></header>
+<div class="shell solo" id="shell">
+ <nav class="snav" id="tabs" hidden aria-label="Navigation principale"></nav>
+ <div class="content"><main id="view"><p>Chargement…</p></main>
+ <footer>Outil de révision personnel. Questions et contenus rédigés pour cet outil, non officiels. PRINCE2® est une marque déposée de PeopleCert. Format d’examen : 60 questions, 60 minutes, réussite à 36/60 (60 %), livre fermé.</footer></div>
+</div>
+<nav class="bnav" id="bnav" hidden aria-label="Navigation"></nav>
 <script src="config.js"></script>
 <script>
 /*DATA*/
@@ -219,7 +411,7 @@ const USER_RE=/^(?:[a-z0-9._-]{3,32}|[a-z0-9._%+-]{1,64}@[a-z0-9.-]+\.[a-z]{2,24
 const USER_MSG="Saisis une adresse e-mail valide, ou un identifiant de 3 à 32 caractères (lettres, chiffres, . _ -).";
 async function enter(u,pw,j){const us=sget("p2.users",{});const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);sset("p2.tok."+u,j.token);user=u;sset("p2.session",u);loadP();saveP(true);start();pull()}
 function codeView(code,title,next){
- $("#tabs").hidden=true;
+ navOn(false);
  $("#view").innerHTML=`<div class="auth"><h1>${esc(title)}</h1><p class="lead">Voici ton <b>code de secours</b>. Il te permettra de choisir un nouveau mot de passe si tu l’oublies. Note-le maintenant, il ne sera plus jamais affiché.</p>
  <div class="code">${esc(code)}</div>
  <div class="row" style="margin-top:12px"><button id="cp">Copier le code</button><span id="cpm" class="small mut"></span></div>
@@ -229,7 +421,7 @@ function codeView(code,title,next){
  $("#ok").onchange=e=>$("#go").disabled=!e.target.checked;$("#go").onclick=next;
 }
 function resetView(){
- $("#tabs").hidden=true;$("#who").innerHTML="";
+ navOn(false);
  $("#view").innerHTML=`<div class="auth"><h1>Mot de passe oublié</h1><p class="lead">Saisis ton e-mail ou identifiant, le code de secours reçu à l’inscription et ton nouveau mot de passe.</p>
  <form id="rf"><label for="ru">E-mail ou identifiant</label><input id="ru" autocomplete="username" inputmode="email" required maxlength="120">
  <label for="rc">Code de secours</label><input id="rc" required placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em">
@@ -247,22 +439,37 @@ function resetView(){
   codeView(r.j.recovery_code,"Mot de passe changé",()=>enter(u,pw,r.j));
  };
 }
+// ---------- ICÔNES & CHROME ----------
+const IC={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",book:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",file:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4",cards:"M8 4h11a2 2 0 0 1 2 2v10M5 8h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z",quiz:"M9 11l3 3 9-9M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",exam:"M12 9v4l2.5 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6",target:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01",link:"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",flame:"M12 22c4 0 7-3 7-7 0-4.5-3.5-6.5-4.5-10C13 7 12 8 10 8c0-2-1-4-3-6 0 4-3 6.5-3 11 0 5 3.5 9 8 9z",check:"M5 12l5 5 9-10",x:"M6 6l12 12M18 6 6 18",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 18l-6-6 6-6",warn:"M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",bulb:"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z",star:"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z",clock:"M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",flag:"M5 21V4M5 4h11l-2 4 2 4H5",layers:"M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"};
+const ico=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+function ring(p,size=56,sw=6,col="var(--pri)",label){const r=(size-sw)/2,c=2*Math.PI*r;return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(1,p/100)))}"/></svg><b>${label??p+"%"}</b></span>`}
+const lvl=m=>m>=60?"ok":m>=35?"mid":"low";
+const lcol=m=>m>=60?"var(--ok)":m>=35?"var(--warn)":"var(--ko)";
+function navOn(on){$("#tabs").hidden=!on;$("#bnav").hidden=!on;$("#shell").classList.toggle("solo",!on);document.body.classList.toggle("nav",on);if(!on)$("#who").innerHTML=""}
+
 function authView(mode="login"){
- $("#tabs").hidden=true;$("#who").innerHTML="";
+ navOn(false);
  const users=sget("p2.users",{});const has=Object.keys(users).length>0;
  if(!has&&!API&&mode==="login")mode="new";
- $("#view").innerHTML=`<div class="auth">
- <h1>${mode==="new"?"Créer mon espace":"Connexion"}</h1>
- <p class="lead">${mode==="new"?(API?"Ton compte synchronise ta progression sur tous tes appareils.":"Ton identifiant et ton mot de passe protègent ta progression sur cet appareil."):"Retrouve ta progression, tes flashcards et tes examens blancs."}</p>
- <form id="af"><label for="u">${API?"Adresse e-mail (ou identifiant)":"Identifiant ou e-mail"}</label><input id="u" autocomplete="username" inputmode="email" required minlength="3" maxlength="120">
- <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${mode==="new"?"new-password":"current-password"}" required minlength="6">
+ const nQ=QUESTIONS.length,nC=CARDS.length;
+ $("#view").innerHTML=`<div class="authw">
+ <div class="pitch"><p class="eyebrow">PRINCE2® 7 Foundation</p><h1>Prépare ta certification, un chapitre à la fois.</h1><p class="lead">Un parcours en français, du premier cours à l’examen blanc, avec ta progression enregistrée.</p>
+ <ul class="feat"><li><span class="ico">${ico("book")}</span><div><b>${THEMES.length} cours structurés</b><span>Objectifs, exemples, schémas et pièges d’examen</span></div></li>
+ <li><span class="ico">${ico("quiz")}</span><div><b>${nQ} questions corrigées</b><span>Explication immédiate après chaque réponse</span></div></li>
+ <li><span class="ico">${ico("cards")}</span><div><b>${nC} flashcards</b><span>Répétition espacée pour retenir durablement</span></div></li>
+ <li><span class="ico">${ico("exam")}</span><div><b>Examens blancs chronométrés</b><span>60 questions, 60 minutes, comme le jour J</span></div></li></ul></div>
+ <div class="auth">
+ <h1>${mode==="new"?"Créer mon compte":"Bon retour"}</h1>
+ <p class="lead">${mode==="new"?(API?"Ta progression sera synchronisée sur tous tes appareils.":"Ton identifiant protège ta progression sur cet appareil."):"Connecte-toi pour reprendre là où tu t’étais arrêté."}</p>
+ <form id="af"><label for="u">${API?"Adresse e-mail (ou identifiant)":"Identifiant ou e-mail"}</label><input id="u" autocomplete="username" inputmode="email" required minlength="3" maxlength="120" placeholder="prenom@exemple.com">
+ <label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="${mode==="new"?"new-password":"current-password"}" required minlength="6" placeholder="6 caractères minimum">
  ${mode==="new"?'<label for="pw2">Confirmer le mot de passe</label><input id="pw2" type="password" autocomplete="new-password" required minlength="6">':""}
+ ${API&&mode==="login"?'<div style="text-align:right;margin-top:8px"><a href="#" id="fg" class="small">Mot de passe oublié ?</a></div>':""}
  <div class="err" id="ae"></div>
- <div class="row"><button class="pri" type="submit">${mode==="new"?"Créer mon compte":"Se connecter"}</button>
- <button type="button" id="sw">${mode==="new"?(has||API?"J’ai déjà un compte":"Importer une sauvegarde"):"Créer un compte"}</button></div>${API&&mode==="login"?'<p style="margin-top:14px"><a href="#" id="fg">Mot de passe oublié ?</a></p>':""}</form>
- <p class="small mut" style="margin-top:24px">${API?"Ta progression est enregistrée dans ton compte en ligne et reste disponible hors connexion sur cet appareil.":"Les données restent dans ce navigateur. Pour changer d’appareil, utilise « Exporter ma progression » dans ton tableau de bord puis « Importer » ici."}</p>
- <details><summary>Importer une sauvegarde</summary><input type="file" id="imp" accept=".json,application/json"><div class="err" id="ie"></div></details></div>`;
- $("#sw").onclick=()=>{if(mode==="new"&&!has&&!API){document.querySelector("details").open=true}else authView(mode==="new"?"login":"new")};
+ <button class="pri" type="submit">${mode==="new"?"Créer mon compte":"Se connecter"}</button></form>
+ ${has||API?`<p class="alt">${mode==="new"?"Déjà un compte ?":"Pas encore de compte ?"} <button type="button" id="sw">${mode==="new"?"Se connecter":"Créer un compte"}</button></p>`:""}
+ <details><summary>Importer une sauvegarde</summary><p class="small mut" style="margin:6px 0 0">${API?"Ta progression est enregistrée en ligne. L’import sert seulement à récupérer un ancien fichier exporté.":"Les données restent dans ce navigateur. Pour changer d’appareil, exporte ta progression depuis l’accueil puis importe-la ici."}</p><input type="file" id="imp" accept=".json,application/json"><div class="err" id="ie"></div></details></div></div>`;
+ if($("#sw"))$("#sw").onclick=()=>authView(mode==="new"?"login":"new");
  $("#imp").onchange=importFile;
  if($("#fg"))$("#fg").onclick=e=>{e.preventDefault();resetView()};
  $("#af").onsubmit=async e=>{e.preventDefault();
@@ -280,7 +487,6 @@ function authView(mode="login"){
   }
   if(mode==="new"){
    if(us[u]){er.textContent="Cet identifiant existe déjà.";return}
-   if(pw!==$("#pw2").value){er.textContent="Les mots de passe ne correspondent pas.";return}
    const salt=Math.random().toString(36).slice(2);us[u]={salt,h:await hash(pw,salt)};sset("p2.users",us);
   }else{
    if(!us[u]||us[u].h!==await hash(pw,us[u].salt)){er.textContent="Identifiant ou mot de passe incorrect.";return}
@@ -300,15 +506,15 @@ async function exportProg(){
  const d={app:"prince2-7-revision",user,account:sget("p2.users",{})[user],progress:P,date:today()};
  const fn="prince2-progression-"+user+".json";
  try{const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;if(dl){await dl.save({filename:fn,data:JSON.stringify(d)});return}}catch(e){return}
- const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(d));a.download="prince2-progression-"+user+".json";document.body.appendChild(a);a.click();a.remove();
+ const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(d));a.download=fn;document.body.appendChild(a);a.click();a.remove();
 }
 
 // ---------- MÉTRIQUES ----------
 const qStats=t=>{let ok=0,n=0;QUESTIONS.forEach((q,i)=>{if(t&&q[0]!==t)return;const s=P.q[i];if(s&&s.h&&s.h.length){const last=s.h.slice(-3);n+=last.length;ok+=last.filter(Boolean).length}});return{ok,n}};
 const qSeen=t=>QUESTIONS.filter((q,i)=>(!t||q[0]===t)&&P.q[i]).length;
-const cardBox=t=>{const cs=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);return cs.reduce((s,i)=>s+((P.cards[i]||{}).b||0),0)/(cs.length*5)};
+const cardBox=t=>{const cs=CARDS.map((c,i)=>i).filter(i=>!t||CARDS[i][0]===t);return cs.length?cs.reduce((s,i)=>s+((P.cards[i]||{}).b||0),0)/(cs.length*5):0};
 function mastery(t){
- const s=qStats(t),tot=QUESTIONS.filter(q=>q[0]===t).length;
+ const s=qStats(t),tot=QUESTIONS.filter(q=>q[0]===t).length||1;
  const acc=s.n?s.ok/s.n:0,cover=qSeen(t)/tot;
  return Math.round(100*(0.55*acc*Math.min(1,cover*1.6)+0.25*cardBox(t)+0.2*(P.read[t]?1:0)));
 }
@@ -323,21 +529,23 @@ function weakIdx(){return QUESTIONS.map((q,i)=>i).filter(i=>{const s=P.q[i];if(!
 function recordQ(i,ok){const s=P.q[i]||{h:[]};s.h.push(ok);if(s.h.length>6)s.h=s.h.slice(-6);P.q[i]=s}
 
 // ---------- NAVIGATION ----------
-const VIEWS=[["tableau","Tableau de bord"],["cours","Cours"],["fiches","Fiches & mnémos"],["flashcards","Flashcards"],["quiz","Quiz par thème"],["examen","Examen blanc"],["faibles","Points faibles"],["sources","Sources"]];
+const VIEWS=[["tableau","Accueil","home","Accueil"],["cours","Cours","book","Cours"],["fiches","Fiches & mnémos","file","Fiches"],["flashcards","Flashcards","cards","Cartes"],["quiz","Quiz par thème","quiz","Quiz"],["examen","Examen blanc","exam","Examen"],["faibles","Points faibles","target"],["sources","Sources","link"]];
 let examState=null,stopTimer=null;
 function start(){
- $("#tabs").hidden=false;
- $("#who").innerHTML=`<span id="sy" class="small"></span><span class="un" title="${esc(user)}">${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;setSync(sync);
+ navOn(true);
+ const ini=(user[0]||"?").toUpperCase();
+ $("#who").innerHTML=`<span id="sy" class="small"></span><span class="av" aria-hidden="true">${esc(ini)}</span><span class="un" title="${esc(user)}">${esc(user)}</span><button id="lo" class="ghost" title="Déconnexion">${ico("out")}<span>Déconnexion</span></button>`;setSync(sync);
  $("#lo").onclick=async()=>{if(stopTimer){stopTimer();stopTimer=null}clearTimeout(pushT);const t=tok();if(API&&t){await push();api("/api/logout",{method:"POST",token:t});sset("p2.tok."+user,null)}sset("p2.session",null);user=null;examState=null;setSync("local");authView("login")};
  route();
 }
 function route(){
  if(!user)return authView();
  if(stopTimer){stopTimer();stopTimer=null}
+ document.onkeydown=null;
  let [v,arg]=(location.hash.slice(1)||"tableau").split("-");
  if(!VIEWS.find(x=>x[0]===v))v="tableau";
- $("#tabs").innerHTML=VIEWS.map(([k,n])=>`<a href="#${k}" class="${k===v?"on":""}">${n}</a>`).join("");
- const on=$("#tabs a.on");if(on)on.parentNode.scrollLeft=on.offsetLeft-16;
+ $("#tabs").innerHTML=VIEWS.map(([k,n,i],j)=>`${j===6?'<div class="sep"></div>':""}<a href="#${k}" class="${k===v?"on":""}"${k===v?' aria-current="page"':""}>${ico(i)}${n}</a>`).join("");
+ $("#bnav").innerHTML=VIEWS.filter(x=>x[3]).map(([k,n,i,s])=>`<a href="#${k}" class="${k===v?"on":""}"${k===v?' aria-current="page"':""}>${ico(i)}${s}</a>`).join("");
  ({tableau:dash,cours,fiches,flashcards,quiz,examen,faibles,sources})[v](arg);
  window.scrollTo(0,0);
 }
@@ -347,86 +555,103 @@ window.addEventListener("hashchange",route);
 function dash(){
  const pr=projected(),ms=THEMES.map(t=>[t,mastery(t.id)]),avg=Math.round(ms.reduce((a,b)=>a+b[1],0)/ms.length);
  const weakest=ms.slice().sort((a,b)=>a[1]-b[1])[0][0];
- const read=THEMES.filter(t=>P.read[t.id]).length,d=due().length,ex=P.exams,seen=qSeen();
- const name=(user.split("@")[0]||user).replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+ const read=THEMES.filter(t=>P.read[t.id]).length,d=due().length,ex=P.exams,seen=qSeen(),st=streak(),w=weakIdx().length;
+ const first=(user.split("@")[0]||user).split(/[._\-\d]+/).filter(Boolean)[0]||user;
+ const name=first.charAt(0).toUpperCase()+first.slice(1);
  const h=new Date().getHours(),hi=h<5||h>=18?"Bonsoir":"Bonjour";
- let msg,sm,btn,go;
- if(read<THEMES.length){const t=THEMES.find(t=>!P.read[t.id]);msg=`Lis le cours « ${esc(t.court)} »`;sm=`Chapitre ${THEMES.indexOf(t)+1} sur ${THEMES.length}, puis fais son quiz pour ancrer les notions.`;btn="Ouvrir le cours";go="cours-"+t.id}
- else if(d>15){msg=`${d} flashcards t’attendent`;sm="La répétition espacée fixe le vocabulaire PRINCE2 : 10 minutes suffisent.";btn="Réviser maintenant";go="flashcards"}
- else if(!ex.length||pr==null||pr<40){msg=`Renforce « ${esc(weakest.court)} »`;sm="C’est ton thème le moins maîtrisé : un quiz de 10 questions avec explications.";btn="Lancer le quiz";go="quiz-"+weakest.id}
- else{msg="Tu es prêt pour un examen blanc";sm="60 questions, 60 minutes, comme le jour J.";btn="Lancer l’examen blanc";go="examen"}
- const R=80,C=2*Math.PI*R,arc=.75*C,val=pr==null?0:pr/60,pass=36/60;
- const ang=(135+270*pass)*Math.PI/180,tx=100+R*Math.cos(ang),ty=100+R*Math.sin(ang),tx2=100+(R+14)*Math.cos(ang),ty2=100+(R+14)*Math.sin(ang);
- const gcol=pr==null?"rgba(255,255,255,.35)":pr>=36?"#3ccf7b":pr>=28?"#f0b429":"#ff4d6d";
- const lvl=m=>m>=60?"":m>=35?"mid":"low";
+ let msg,sm,btn,go,kick;
+ if(read<THEMES.length){const t=THEMES.find(t=>!P.read[t.id]);kick=`Chapitre ${THEMES.indexOf(t)+1} sur ${THEMES.length}`;msg=`${read?"Continue avec":"Commence par"} « ${esc(t.court)} »`;sm="Lis le cours, puis fais son quiz tout de suite : se tester juste après avoir lu fixe beaucoup mieux les notions.";btn="Ouvrir le cours";go="cours-"+t.id}
+ else if(d>15){kick="Répétition espacée";msg=`${d} flashcards t’attendent`;sm="Dix minutes par jour suffisent pour garder tout le vocabulaire PRINCE2 en tête.";btn="Réviser maintenant";go="flashcards"}
+ else if(!ex.length||pr==null||pr<40){kick="Ton point faible";msg=`Renforce « ${esc(weakest.court)} »`;sm="C’est ton thème le moins maîtrisé : 10 questions avec explication à chaque réponse.";btn="Lancer le quiz";go="quiz-"+weakest.id}
+ else{kick="Tu es prêt";msg="Passe un examen blanc";sm="60 questions en 60 minutes, comme le jour J. Vise 42/60 deux fois de suite.";btn="Lancer l’examen blanc";go="examen"}
+ const R=78,C=2*Math.PI*R,arc=.75*C,val=pr==null?0:pr/60,pass=36/60;
+ const ang=(135+270*pass)*Math.PI/180,tx=100+(R-11)*Math.cos(ang),ty=100+(R-11)*Math.sin(ang),tx2=100+(R+11)*Math.cos(ang),ty2=100+(R+11)*Math.sin(ang);
+ const gcol=pr==null?"var(--soft)":pr>=36?"var(--ok)":pr>=28?"var(--warn)":"var(--ko)";
  const steps=[["Comprendre","Lire les 12 cours et faire chaque quiz",read>=THEMES.length],["Mémoriser","Fiches, mnémos et flashcards au quotidien",cardBox()>.4],["S’entraîner","Quiz et points faibles : 70 % partout",ms.every(x=>x[1]>=70)],["Se tester","Examens blancs : 42/60 deux fois de suite",ex.slice(-2).length===2&&ex.slice(-2).every(e=>e.score>=42)]];
  const cur=steps.findIndex(s=>!s[2]);
+ const status=(t,m)=>m>=60?'<span class="pill ok">Maîtrisé</span>':(P.read[t.id]||m>0)?'<span class="pill warn">En cours</span>':'<span class="pill">À découvrir</span>';
  $("#view").innerHTML=`
- <div class="hello"><div style="min-width:0"><h1 title="${esc(user)}">${hi} ${esc(name)}</h1><div class="sub">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · série de ${streak()} jour${streak()>1?"s":""}</div></div></div>
- <section class="band">
+ <div class="hello"><div style="min-width:0"><p class="eyebrow">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p><h1 title="${esc(user)}">${hi} ${esc(name)}</h1></div>
+  <div class="chips"><span class="pill ${st?"warn":""}" style="font-size:13px;padding:6px 12px">${ico("flame")} ${st} jour${st>1?"s":""} de suite</span></div></div>
+ <section class="hero">
   <div class="gauge" role="img" aria-label="Score projeté ${pr==null?"non disponible":pr+" sur 60"}">
-   <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${arc} ${C}" transform="rotate(135 100 100)"/>
-   <circle class="arc" cx="100" cy="100" r="${R}" fill="none" stroke="${gcol}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${arc*(1-val)}" transform="rotate(135 100 100)"/>
-   <line x1="${tx}" y1="${ty}" x2="${tx2}" y2="${ty2}" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
-   <div class="gv"><div><div class="gn">${pr==null?"?":pr}<small>/60</small></div><div class="gl">${pr==null?"score projeté":pr>=36?"au-dessus du seuil":"seuil de réussite : 36"}</div></div></div>
+   <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--soft)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${arc} ${C}" transform="rotate(135 100 100)"/>
+   ${pr==null?"":`<circle class="arc" cx="100" cy="100" r="${R}" fill="none" stroke="${gcol}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${arc*(1-val)}" transform="rotate(135 100 100)"/>`}
+   <line x1="${tx}" y1="${ty}" x2="${tx2}" y2="${ty2}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
+   <div class="gv"><div><div class="gn">${pr==null?`<span style="color:var(--mut)">?</span>`:pr}<small>/60</small></div><div class="gl">${pr==null?"score projeté":pr>=36?"au-dessus du seuil":"seuil : 36/60"}</div></div></div>
   </div>
-  <div><p class="kick">${pr==null?"Réponds à 10 questions pour obtenir ta projection":"Ta prochaine étape"}</p><p class="msg">${msg}</p><p class="sm">${sm}</p><div class="row"><button class="go" onclick="location.hash='${go}'">${btn}</button></div></div>
-  <div class="minis">
-   <div class="mini"><b>${read}/${THEMES.length}</b><span>cours lus</span></div>
-   <div class="mini"><b>${d}</b><span>flashcards à revoir</span></div>
-   <div class="mini"><b>${seen}/${QUESTIONS.length}</b><span>questions vues</span></div>
-   <div class="mini"><b>${ex.length}</b><span>examen${ex.length>1?"s":""} blanc${ex.length>1?"s":""}</span></div>
-  </div>
+  <div><p class="eyebrow">${kick}</p><p class="msg">${msg}</p><p class="sm">${sm}</p><div class="row"><button class="pri" onclick="location.hash='${go}'">${btn} ${ico("arrow")}</button>${pr==null?`<span class="small mut">Ton score projeté apparaîtra après 10 questions.</span>`:""}</div></div>
  </section>
+ <div class="stats">
+  <div class="stat"><span class="ico">${ico("book")}</span><div><b>${read}/${THEMES.length}</b><span>cours lus</span></div></div>
+  <div class="stat"><span class="ico warn">${ico("cards")}</span><div><b>${d}</b><span>cartes à revoir</span></div></div>
+  <div class="stat"><span class="ico ok">${ico("quiz")}</span><div><b>${seen}/${QUESTIONS.length}</b><span>questions vues</span></div></div>
+  <div class="stat"><span class="ico ko">${ico("exam")}</span><div><b>${ex.length}</b><span>examen${ex.length>1?"s":""} blanc${ex.length>1?"s":""}</span></div></div>
+ </div>
  <div class="dgrid">
-  <section class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Maîtrise par thème</h2><span class="pct" style="font-size:15px">moyenne ${avg} %</span></div>
-   <p class="hint">Cours lu, 3 dernières réponses aux quiz et flashcards. Clique sur un thème pour l’ouvrir.</p>
-   <div class="board">${ms.map(([t,m])=>`<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${lvl(m)}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${m}%</span></div>`).join("")}</div>
-   <div class="legend"><span><i style="background:var(--red)"></i>à travailler</span><span><i style="background:var(--amber)"></i>en progrès</span><span><i style="background:var(--ok)"></i>maîtrisé (60 % et plus)</span><span><i style="background:var(--ink);opacity:.35;width:2px"></i>seuil 60 %</span></div>
+  <section class="card"><div class="ch"><h2>Tes chapitres</h2><span class="small mut">Maîtrise moyenne <b style="color:var(--ink)">${avg} %</b> · objectif 60 %</span></div>
+   <div class="chaps">${ms.map(([t,m],i)=>`<a class="chap" href="#cours-${t.id}"><div class="t"><span class="num ${m>=60?"ok":""}">${m>=60?ico("check"):i+1}</span>${status(t,m)}</div><h3>${esc(t.court)}</h3><div class="ft"><div class="bar2"><i class="${lvl(m)}" style="width:${m}%"></i></div>${m}%</div></a>`).join("")}</div>
   </section>
-  <div class="stack3">
-   <section class="card"><h2>Parcours conseillé</h2><p class="hint">Quatre étapes jusqu’au jour de l’examen.</p>
+  <div class="stack">
+   <section class="card"><h2>Ton parcours</h2>
     <ol class="steps">${steps.map((s,i)=>`<li class="${s[2]?"done":i===cur?"cur":""}"><div class="dot">${s[2]?"✓":i+1}</div><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("")}</ol></section>
+   <section class="card"><h2>Raccourcis</h2><div class="links">
+    <a href="#faibles"><span class="ico ko">${ico("target")}</span><span>Points faibles<small>${w?w+" question"+(w>1?"s":"")+" à retravailler":"Rien à retravailler pour l’instant"}</small></span><span class="go">${ico("arrow")}</span></a>
+    <a href="#fiches"><span class="ico">${ico("file")}</span><span>Fiches & mnémos<small>L’essentiel de chaque thème</small></span><span class="go">${ico("arrow")}</span></a>
+    <a href="#sources"><span class="ico">${ico("link")}</span><span>Sources<small>Références officielles</small></span><span class="go">${ico("arrow")}</span></a></div></section>
    <section class="card"><h2>Examens blancs</h2>
-    ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th></tr>${ex.slice(-5).reverse().map(e=>`<tr><td>${esc(new Date(e.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))}</td><td><b>${e.score}/60</b></td><td style="color:${e.score>=36?"var(--ok)":"var(--red)"};font-weight:650">${e.score>=36?"Réussi":"Non réussi"}</td></tr>`).join("")}</table></div>`:`<p class="empty">Aucun pour l’instant. Passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
-    <div class="row" style="margin-top:12px"><button onclick="location.hash='examen'">Nouvel examen blanc</button></div></section>
+    ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th></tr>${ex.slice(-5).reverse().map(e=>`<tr><td>${esc(new Date(e.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))}</td><td><b>${e.score}/60</b></td><td><span class="pill ${e.score>=36?"ok":"ko"}">${e.score>=36?"Réussi":"Non réussi"}</span></td></tr>`).join("")}</table></div>`:`<p class="empty">Aucun pour l’instant. Passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
+    <button style="margin-top:14px" class="wide" onclick="location.hash='examen'">Nouvel examen blanc</button></section>
   </div>
  </div>
- <details class="card" style="margin-top:18px"><summary>Mon compte et ma progression</summary>
+ <details class="card" style="margin-top:18px"><summary>${ico("star")} Mon compte et ma progression</summary>
  ${API&&tok()?`<p class="small mut">Connecté en tant que <b>${esc(user)}</b>.</p>
  <div class="grid2"><form id="cpf" class="tile"><h3>Changer mon mot de passe</h3><label for="c0">Mot de passe actuel</label><input id="c0" type="password" autocomplete="current-password" required><label for="c1">Nouveau mot de passe</label><input id="c1" type="password" autocomplete="new-password" required minlength="6"><div class="err" id="ce"></div><button class="pri" type="submit">Enregistrer</button></form>
- <form id="rcf" class="tile"><h3>Nouveau code de secours</h3><p class="small">Si tu as perdu ton code, génère-en un nouveau. L’ancien ne fonctionnera plus.</p><label for="r0">Mot de passe actuel</label><input id="r0" type="password" autocomplete="current-password" required><div class="err" id="rce"></div><button type="submit">Générer un code</button></form></div>`:""}
+ <form id="rcf" class="tile"><h3>Nouveau code de secours</h3><p class="small mut">Si tu as perdu ton code, génère-en un nouveau. L’ancien ne fonctionnera plus.</p><label for="r0">Mot de passe actuel</label><input id="r0" type="password" autocomplete="current-password" required><div class="err" id="rce"></div><button type="submit">Générer un code</button></form></div>`:""}
  <div class="row" style="margin-top:14px"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
  <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p></details>`;
  if($("#cpf"))$("#cpf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/password",{method:"POST",token:tok(),body:{current:$("#c0").value,password:$("#c1").value}});const m=$("#ce");
   if(r.ok){const us=sget("p2.users",{}),salt=Math.random().toString(36).slice(2);us[user]={salt,h:await hash($("#c1").value,salt)};sset("p2.users",us);m.style.color="var(--ok)";m.textContent="Mot de passe modifié.";e.target.reset()}else{m.style.color="";m.textContent=r.j.error||"Serveur injoignable."}};
  if($("#rcf"))$("#rcf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/recovery",{method:"POST",token:tok(),body:{current:$("#r0").value}});
   if(r.ok)codeView(r.j.recovery_code,"Nouveau code de secours",()=>{start()});else $("#rce").textContent=r.j.error||"Serveur injoignable."};
- $("#rs").onclick=e=>{const b=e.target;if(b.dataset.c){P=blank();saveP();dash()}else{b.dataset.c=1;b.textContent="Confirmer : tout effacer ?";b.classList.add("red")}};
+ $("#rs").onclick=e=>{const b=e.currentTarget;if(b.dataset.c){P=blank();saveP();dash()}else{b.dataset.c=1;b.textContent="Confirmer : tout effacer ?";b.classList.add("red")}};
 }
 window.__exp=exportProg;
 
 // ---------- COURS ----------
 function cours(t){
- t=TH[t]?t:THEMES[0].id;const i=THEMES.findIndex(x=>x.id===t),nx=THEMES[i+1];
- $("#view").innerHTML=`<div class="side"><nav class="toc">${THEMES.map((x,k)=>`<a href="#cours-${x.id}" class="${x.id===t?"on":""}">${k+1}. ${esc(x.court)}${P.read[x.id]?'<span class="chk"> ✓</span>':""}</a>`).join("")}</nav>
- <article><p class="mut small" style="margin:0">Cours ${i+1} / ${THEMES.length}</p><h1>${esc(TH[t].nom)}</h1>
- <div class="lesson scroll">${FICHES[t]}</div>
- <h2>Vérifie ta compréhension</h2>
- <div class="row"><button class="pri" id="mr">${P.read[t]?"Lu ✓":"Marquer comme lu"}</button><button onclick="location.hash='quiz-${t}'">Quiz de ce chapitre</button><button onclick="location.hash='fiches-${t}'">Fiche & mnémos</button>${nx?`<button onclick="location.hash='cours-${nx.id}'">Chapitre suivant →</button>`:""}</div></article></div>`;
- const ta=document.querySelector(".toc a.on");if(ta)ta.parentNode.scrollLeft=ta.offsetLeft-16;
- $("#mr").onclick=()=>{P.read[t]=true;saveP();cours(t)};
+ t=TH[t]?t:THEMES[0].id;const i=THEMES.findIndex(x=>x.id===t),nx=THEMES[i+1],pv=THEMES[i-1];
+ const read=THEMES.filter(x=>P.read[x.id]).length;
+ const L=(typeof LESSONS!=="undefined"&&LESSONS[t])||null;
+ const html=FICHES[t];const mins=Math.max(3,Math.round((html.replace(/<[^>]+>/g," ")+(L?JSON.stringify(L):"")).split(/\s+/).length/180));
+ const nq=QUESTIONS.filter(q=>q[0]===t).length;
+ $("#view").innerHTML=`<div class="course"><nav class="toc" aria-label="Chapitres"><div class="th"><b>Programme</b><span class="small mut">${read} / ${THEMES.length} chapitres lus</span><div class="bar2"><i class="ok" style="width:${100*read/THEMES.length}%"></i></div></div>
+ ${THEMES.map((x,k)=>`<a href="#cours-${x.id}" class="${x.id===t?"on":""}"><span class="n ${P.read[x.id]?"ok":""}">${P.read[x.id]?"✓":k+1}</span>${esc(x.court)}</a>`).join("")}</nav>
+ <article>
+ <div class="cnav"><button aria-label="Chapitre précédent" ${pv?`onclick="location.hash='cours-${pv.id}'"`:"disabled"}>${ico("back")}</button><select id="csel" aria-label="Choisir un chapitre">${THEMES.map((x,k)=>`<option value="${x.id}" ${x.id===t?"selected":""}>${k+1}. ${esc(x.court)}${P.read[x.id]?" ✓":""}</option>`).join("")}</select><button aria-label="Chapitre suivant" ${nx?`onclick="location.hash='cours-${nx.id}'"`:"disabled"}>${ico("arrow")}</button></div>
+ <p class="eyebrow">Chapitre ${i+1} sur ${THEMES.length} · ${mins} min de lecture${L&&L.w?` · <span style="color:var(--pri)">${esc(L.w)}</span>`:""}</p><h1>${esc(TH[t].nom)}</h1>
+ ${L&&L.obj?`<div class="card obj" style="margin:16px 0"><p class="eyebrow" style="color:var(--pri)">${ico("target")} À la fin de ce chapitre, tu sauras</p><ul class="klist">${L.obj.map(o=>`<li>${esc(o)}</li>`).join("")}</ul></div>`:""}
+ ${L&&L.why?`<p class="lead" style="margin-top:12px">${L.why}</p>`:""}
+ <div class="lesson">${html}${L&&L.more?`<div class="more"><p class="eyebrow" style="margin-top:28px;color:var(--pri)">Pour être complet sur le programme officiel</p>${L.more}</div>`:""}</div>
+ ${L&&L.ex?`<section class="card ex" style="margin-top:18px"><p class="eyebrow" style="color:var(--warn)">${ico("bulb")} Exemple concret</p><h3>${esc(L.ex.t)}</h3><div class="exb">${L.ex.b}</div></section>`:""}
+ ${L&&L.chk&&L.chk.length?`<section class="card" style="margin-top:18px" id="chk"><p class="eyebrow" style="color:var(--pri)">${ico("quiz")} Vérifie tout de suite</p><p class="small mut" style="margin-top:0">Réponds de mémoire avant de regarder : c’est l’effort de rappel qui ancre la notion.</p>${L.chk.map((c,k)=>`<details class="rc"><summary>${k+1}. ${esc(c[0])}</summary><div class="expl">${esc(c[1])}</div></details>`).join("")}</section>`:""}
+ ${L&&L.sum?`<section class="card" style="margin-top:18px"><p class="eyebrow">${ico("layers")} En résumé</p><ul class="klist">${L.sum.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></section>`:""}
+ <div class="endc"><span class="ico ${P.read[t]?"ok":""}">${ico(P.read[t]?"check":"book")}</span><div class="tx"><b>${P.read[t]?"Chapitre terminé":"Tu as fini ta lecture ?"}</b><span class="small mut">${P.read[t]?`Ancre-le maintenant avec le quiz (${nq} questions).`:"Marque-le comme lu, puis teste-toi tout de suite."}</span></div>
+ <div class="row">${P.read[t]?`<button class="pri" onclick="location.hash='quiz-${t}'">Faire le quiz</button><button id="mr" class="ghost">Lu ✓</button>`:`<button class="pri" id="mr">Marquer comme lu</button>`}<button onclick="location.hash='fiches-${t}'">Fiche & mnémos</button>${nx?`<button class="ghost" onclick="location.hash='cours-${nx.id}'">Suivant ${ico("arrow")}</button>`:""}</div></div>
+ </article></div>`;
+ $("#csel").onchange=e=>location.hash="cours-"+e.target.value;
+ $("#mr").onclick=()=>{P.read[t]=true;saveP();cours(t);const ec=document.querySelector(".endc");if(ec)ec.scrollIntoView({block:"center"})};
 }
 
 // ---------- FICHES & MNÉMOS ----------
 function fiches(t){
  const list=TH[t]?[TH[t]]:THEMES;
- $("#view").innerHTML=`<h1>Fiches de synthèse</h1><p class="lead">L’essentiel à retenir, les pièges fréquents à l’examen et les moyens mnémotechniques, thème par thème.</p>
- ${TH[t]?`<p><a href="#fiches">← Toutes les fiches</a></p>`:""}
- ${list.map(x=>{const r=RESUMES[x.id],m=MNEMOS.filter(z=>z[0]===x.id);return `<section class="card" style="margin-bottom:18px"><h2 style="margin-top:0">${esc(x.nom)}</h2>
- <div class="grid2"><div><h4>À retenir</h4><ul>${r.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul><h4>Pièges d’examen</h4><ul>${r.p.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>
- <div>${m.length?m.map(z=>`<div class="mn" style="margin-bottom:12px"><h3>${esc(z[1])}</h3><div>${esc(z[2])}</div></div>`).join(""):'<p class="mut">Pas de mnémo spécifique : appuie-toi sur les pièges ci-contre.</p>'}</div></div>
- <div class="row small"><a href="#cours-${x.id}">Relire le cours</a> · <a href="#quiz-${x.id}">Quiz</a></div></section>`}).join("")}`;
+ $("#view").innerHTML=`<div class="ph"><h1>Fiches & mnémos</h1><p class="lead">L’essentiel à retenir, les pièges d’examen et les moyens mnémotechniques. Relis une fiche la veille d’un quiz, et toutes les fiches la veille de l’examen.</p>
+ <div class="chips"><a class="chip ${TH[t]?"":"on"}" href="#fiches">Toutes</a>${THEMES.map(x=>`<a class="chip ${x.id===t?"on":""}" href="#fiches-${x.id}">${esc(x.court)}</a>`).join("")}</div></div>
+ ${list.map(x=>{const r=RESUMES[x.id],m=MNEMOS.filter(z=>z[0]===x.id),k=THEMES.indexOf(x)+1;return `<section class="card fiche"><div class="fh"><span class="num">${k}</span><h2>${esc(x.nom)}</h2><div class="row"><a class="chip hl" href="#cours-${x.id}">${ico("book")} Cours</a><a class="chip hl" href="#quiz-${x.id}">${ico("quiz")} Quiz</a></div></div>
+ <div class="grid2"><div><p class="eyebrow">À retenir</p><ul class="klist">${r.k.map(k=>`<li>${esc(k)}</li>`).join("")}</ul>
+ <div class="trap"><b class="h">${ico("warn")} Pièges d’examen</b><ul>${r.p.map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div></div>
+ <div><p class="eyebrow">Mnémos</p>${m.length?m.map(z=>`<div class="mn"><h3>${esc(z[1])}</h3><div>${esc(z[2])}</div></div>`).join(""):'<p class="empty">Pas de mnémo spécifique : appuie-toi sur les pièges ci-contre.</p>'}</div></div></section>`}).join("")}`;
 }
 
 // ---------- FLASHCARDS (Leitner 5 boîtes) ----------
@@ -434,41 +659,47 @@ const IV=[0,1,3,7,16,35];
 function flashcards(t){
  const pool=t&&TH[t]?CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===t):due();
  const deck=shuffle(pool).slice(0,25);let k=0,flip=false,done={ok:0,ko:0};
- const draw=()=>{
-  if(!deck.length||k>=deck.length){$("#view").innerHTML=`<h1>Flashcards</h1>${deck.length?`<p class="lead">Session terminée : ${done.ok} sues, ${done.ko} à revoir.</p>`:`<p class="lead">Aucune carte à revoir aujourd’hui. Bravo !</p>`}${pick()}`;bindPick();saveP();return}
-  const i=deck[k],c=CARDS[i],b=(P.cards[i]||{}).b||0;
-  $("#view").innerHTML=`<h1>Flashcards</h1><div class="qhead"><span>${esc(TH[c[0]].court)} · boîte ${b}/5</span><span>${k+1} / ${deck.length}</span></div><div class="prog"><i style="width:${100*k/deck.length}%"></i></div>
-  <div class="flash ${flip?"back":""}" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><span class="tag">${flip?"Réponse":"Question · clique ou Espace pour retourner"}</span>${esc(flip?c[2]:c[1])}</div>
-  <div class="row" style="margin-top:14px;justify-content:center">${flip?`<button id="k0">Je ne savais pas</button><button id="k1">Hésitant</button><button class="pri" id="k2">Je savais</button>`:`<button class="pri" id="fl">Voir la réponse</button>`}</div>${pick()}`;
-  const f=()=>{flip=!flip;draw()};$("#fc").onclick=f;if($("#fl"))$("#fl").onclick=f;
-  const rate=r=>{const s=P.cards[i]||{b:0};s.b=r===0?0:r===1?Math.max(1,s.b):Math.min(5,s.b+1);s.due=addDays(today(),IV[s.b]);P.cards[i]=s;r===2?done.ok++:done.ko++;if(r===0)deck.push(i);k++;flip=false;saveP();draw()};
-  if(flip){$("#k0").onclick=()=>rate(0);$("#k1").onclick=()=>rate(1);$("#k2").onclick=()=>rate(2)}
-  bindPick();
- };
- document.onkeydown=e=>{if(!location.hash.startsWith("#flashcards"))return;if(e.key===" "&&$("#fc")){e.preventDefault();flip=!flip;draw()}if(flip&&["1","2","3"].includes(e.key))$("#k"+(+e.key-1)).click()};
- const pick=()=>`<h2>Choisir un paquet</h2><div class="row"><button data-t="">À revoir aujourd’hui (${due().length})</button>${THEMES.map(x=>`<button data-t="${x.id}">${esc(x.court)}</button>`).join("")}</div><p class="small mut">Répétition espacée : une carte sue passe à la boîte suivante (revue dans 1, 3, 7, 16 puis 35 jours). Raccourcis : Espace pour retourner, 1/2/3 pour noter.</p>`;
+ const title=t&&TH[t]?"Flashcards : "+TH[t].court:"Flashcards du jour";
+ const pick=()=>`<section class="deck"><h2>Choisir un paquet</h2><div class="chips"><button class="chip ${!t?"on":"hl"}" data-t="">À revoir aujourd’hui · ${due().length}</button>${THEMES.map(x=>`<button class="chip ${x.id===t?"on":""}" data-t="${x.id}">${esc(x.court)}</button>`).join("")}</div><p class="small mut" style="margin-top:14px">Répétition espacée : une carte sue passe à la boîte suivante et revient dans 1, 3, 7, 16 puis 35 jours. Une carte ratée revient dans la session.</p></section>`;
  const bindPick=()=>document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const v=b.dataset.t;if(location.hash==="#flashcards"+(v?"-"+v:""))flashcards(v);else location.hash="flashcards"+(v?"-"+v:"")});
+ const draw=()=>{
+  if(!deck.length||k>=deck.length){const tot=done.ok+done.ko;$("#view").innerHTML=`<div class="fwrap"><div class="res">${deck.length?ring(tot?Math.round(100*done.ok/tot):0,140,12,"var(--ok)",`${done.ok}/${tot}`)+`<h1>Session terminée</h1><p class="lead" style="margin:0 auto 20px">${done.ok} carte${done.ok>1?"s":""} sue${done.ok>1?"s":""}, ${done.ko} à revoir. Les cartes reviendront au bon moment.</p>`:`<span class="ico ok" style="width:72px;height:72px;margin:0 auto 14px;border-radius:24px">${ico("check")}</span><h1>Tout est à jour</h1><p class="lead" style="margin:0 auto 20px">Aucune carte à revoir aujourd’hui. Choisis un thème pour t’entraîner quand même.</p>`}<div class="row"><button class="pri" onclick="location.hash='tableau'">Retour à l’accueil</button></div></div>${pick()}</div>`;bindPick();saveP();return}
+  const i=deck[k],c=CARDS[i],b=(P.cards[i]||{}).b||0;
+  $("#view").innerHTML=`<div class="fwrap"><div class="qtop"><a class="x" href="#tableau" aria-label="Quitter">${ico("x")}</a><div class="bar2"><i class="ok" style="width:${100*k/deck.length}%"></i></div><span class="cnt">${k+1} / ${deck.length}</span></div>
+  <div class="flash ${flip?"flipped":""}" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="in">
+   <div class="face front"><span class="tag"><span>${esc(TH[c[0]].court)}</span><span>Boîte ${b}/5</span></span>${esc(c[1])}</div>
+   <div class="face back"><span class="tag"><span>Réponse</span><span>${esc(TH[c[0]].court)}</span></span>${esc(c[2])}</div></div></div>
+  <div id="ctl"></div><p class="kbd">Raccourcis : Espace pour retourner, 1 · 2 · 3 pour noter</p>${pick()}</div>`;
+  const ctl=()=>{$("#ctl").innerHTML=flip?`<div class="rate"><button class="r0" id="k0">À revoir<small>demain</small></button><button class="r1" id="k1">Hésitant<small>bientôt</small></button><button class="okb" id="k2">Je savais<small>plus tard</small></button></div>`:`<div class="rate" style="grid-template-columns:1fr"><button class="pri" id="fl">Voir la réponse</button></div>`;
+   if(flip){$("#k0").onclick=()=>rate(0);$("#k1").onclick=()=>rate(1);$("#k2").onclick=()=>rate(2)}else $("#fl").onclick=f};
+  const f=()=>{flip=!flip;$("#fc").classList.toggle("flipped",flip);ctl()};$("#fc").onclick=f;
+  const rate=r=>{const s=P.cards[i]||{b:0};s.b=r===0?0:r===1?Math.max(1,s.b):Math.min(5,s.b+1);s.due=addDays(today(),IV[s.b]);P.cards[i]=s;r===2?done.ok++:done.ko++;if(r===0)deck.push(i);k++;flip=false;saveP();draw()};
+  ctl();bindPick();
+ };
+ document.onkeydown=e=>{if(!location.hash.startsWith("#flashcards")||!$("#fc"))return;if(e.key===" "){e.preventDefault();$("#fc").click()}if(flip&&["1","2","3"].includes(e.key))$("#k"+(+e.key-1)).click()};
  draw();
 }
 
 // ---------- QUIZ (correction immédiate) ----------
+const CHEER_OK=["Bien joué !","Exact !","Parfait !","Bonne réponse !","Tout juste !"],CHEER_KO=["Pas tout à fait","Presque","Ce n’est pas ça"];
 function runQuiz(idx,title,back){
  const qs=idx.map(i=>({i,o:shuffle([0,1,2,3])}));let k=0,score=0,answered=false;
  const draw=()=>{
-  if(k>=qs.length){$("#view").innerHTML=`<h1>${esc(title)}</h1><div class="big">${score}<span style="font-size:.3em">/${qs.length}</span></div><p class="lead">${score/qs.length>=.6?"Au-dessus du seuil de 60 %.":"Sous le seuil de 60 % : relis la fiche du thème puis recommence."}</p><div class="row"><button class="pri" id="again">Recommencer</button><button onclick="location.hash='${back}'">Retour</button><button onclick="location.hash='tableau'">Tableau de bord</button></div>`;$("#again").onclick=()=>runQuiz(shuffle(idx),title,back);return}
+  if(k>=qs.length){const p=Math.round(100*score/qs.length),ok=p>=60;$("#view").innerHTML=`<div class="qwrap"><div class="res"><p class="eyebrow">${esc(title)}</p>${ring(p,150,13,ok?"var(--ok)":p>=40?"var(--warn)":"var(--ko)",`${score}/${qs.length}`)}<h1>${p>=80?"Excellent travail !":ok?"Objectif atteint":"Encore un effort"}</h1><p class="lead" style="margin:0 auto 22px">${ok?`${p} % de bonnes réponses, au-dessus du seuil de 60 % de l’examen.`:`${p} % de bonnes réponses. Relis la fiche du thème, puis recommence : les questions ratées t’attendent dans « Points faibles ».`}</p><div class="row"><button class="pri" id="again">Recommencer</button><button onclick="location.hash='${back}'">Autre quiz</button><button class="ghost" onclick="location.hash='faibles'">Mes erreurs</button></div></div></div>`;$("#again").onclick=()=>runQuiz(shuffle(idx),title,back);return}
   const q=qs[k],Q=QUESTIONS[q.i];
-  $("#view").innerHTML=`<h1 style="font-size:28px">${esc(title)}</h1><div class="qhead"><span>${esc(TH[Q[0]].court)}</span><span>Question ${k+1} / ${qs.length} · score ${score}</span></div><div class="prog"><i style="width:${100*k/qs.length}%"></i></div>
-  <div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt" data-o="${o}"><span class="l">${"ABCD"[n]}</span>${esc(Q[2][o])}</button>`).join("")}<div id="fb"></div>`;
+  $("#view").innerHTML=`<div class="qwrap"><div class="qtop"><a class="x" href="#${back}" aria-label="Quitter le quiz">${ico("x")}</a><div class="bar2"><i style="width:${100*k/qs.length}%"></i></div><span class="cnt">${k+1} / ${qs.length}</span></div>
+  <p class="eyebrow">${esc(title)} · ${esc(TH[Q[0]].court)}</p><div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt" data-o="${o}"><span class="l">${"ABCD"[n]}</span><span>${esc(Q[2][o])}</span></button>`).join("")}<div id="fb"></div></div>`;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const o=+b.dataset.o,ok=o===Q[3];if(ok)score++;recordQ(q.i,ok);saveP();
-   document.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.o===Q[3])x.classList.add("good");else if(x===b)x.classList.add("bad")});
-   $("#fb").innerHTML=`<div class="expl"><b style="color:${ok?"var(--ok)":"var(--red)"}">${ok?"Correct.":"Incorrect."}</b> ${esc(Q[4])} <a href="#cours-${Q[0]}" class="small">Revoir le cours</a></div><div class="row" style="margin-top:12px"><button class="pri" id="nx">${k+1<qs.length?"Question suivante":"Voir le résultat"}</button></div>`;$("#nx").focus();$("#nx").onclick=()=>{k++;answered=false;draw()}});
+   document.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.o===Q[3])x.classList.add("good");else if(x===b)x.classList.add("bad");else x.classList.add("dim")});
+   const ch=ok?CHEER_OK[k%CHEER_OK.length]:CHEER_KO[k%CHEER_KO.length];
+   $("#fb").innerHTML=`<div class="fb ${ok?"ok":"ko"}" role="status"><div class="ft">${ico(ok?"check":"x")} ${ch}</div>${ok?"":`<p><b>Bonne réponse :</b> ${esc(Q[2][Q[3]])}</p>`}<p>${esc(Q[4])}</p><div class="row"><a href="#cours-${Q[0]}" class="small">Revoir le cours</a><button class="${ok?"okb":"red"}" id="nx">${k+1<qs.length?"Continuer":"Voir le résultat"}</button></div></div>`;$("#nx").focus({preventScroll:true});$("#fb").scrollIntoView({block:"nearest",behavior:"smooth"});$("#nx").onclick=()=>{k++;answered=false;draw()}});
  };draw();
 }
 function quiz(t){
- if(TH[t]){const idx=shuffle(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i][0]===t)).slice(0,10);return runQuiz(idx,"Quiz : "+TH[t].court,"quiz")}
- $("#view").innerHTML=`<h1>Quiz par thème</h1><p class="lead">10 questions avec correction et explication immédiates. Les options sont mélangées à chaque passage.</p>
- <div class="cards">${THEMES.map(x=>{const s=qStats(x.id),n=QUESTIONS.filter(q=>q[0]===x.id).length;return `<div class="tile click" onclick="location.hash='quiz-${x.id}'"><h3>${esc(x.court)}</h3><div class="small mut">${n} questions · vues ${qSeen(x.id)} · réussite ${s.n?Math.round(100*s.ok/s.n)+" %":"—"}</div></div>`}).join("")}
- <div class="tile click" onclick="window.__mix()"><h3>Mélange de tous les thèmes</h3><div class="small mut">20 questions au hasard</div></div></div>`;
+ if(TH[t]){const idx=shuffle(QUESTIONS.map((q,i)=>i).filter(i=>QUESTIONS[i][0]===t)).slice(0,10);return runQuiz(idx,"Quiz "+TH[t].court,"quiz")}
+ $("#view").innerHTML=`<div class="ph"><h1>Quiz par thème</h1><p class="lead">10 questions par thème, avec correction et explication immédiates. Les réponses sont mélangées à chaque passage.</p></div>
+ <div class="tile click qcard" onclick="window.__mix()" style="background:var(--pbg);border-color:transparent;margin-bottom:18px"><span class="ico" style="background:var(--pri);color:var(--on)">${ico("layers")}</span><div class="tx"><h3>Mélange de tous les thèmes</h3><div class="small mut">20 questions au hasard, idéal pour réviser avant un examen blanc</div></div>${ico("arrow")}</div>
+ <div class="cards">${THEMES.map((x,k)=>{const s=qStats(x.id),n=QUESTIONS.filter(q=>q[0]===x.id).length,p=s.n?Math.round(100*s.ok/s.n):0;return `<div class="tile click qcard" onclick="location.hash='quiz-${x.id}'">${ring(p,52,5,s.n?lcol(p):"var(--soft)",s.n?p+"%":k+1)}<div class="tx"><h3>${esc(x.court)}</h3><div class="small mut">${n} questions · ${s.n?`${qSeen(x.id)} vues`:"pas encore commencé"}</div></div></div>`}).join("")}</div>`;
 }
 window.__mix=()=>runQuiz(shuffle(QUESTIONS.map((q,i)=>i)).slice(0,20),"Quiz mélangé","quiz");
 
@@ -483,10 +714,15 @@ function pickExam(){
 function examen(){
  if(!examState){const sv=sget("p2.exam."+user,null);if(sv&&!sv.done)examState=sv}
  if(examState&&!examState.done)return examRun();
- $("#view").innerHTML=`<h1>Examen blanc</h1><p class="lead">Conditions réelles de la certification PRINCE2 7 Foundation.</p>
- <div class="kpis" style="margin-bottom:24px"><div class="kpi"><b>60</b><span>questions à choix multiple</span></div><div class="kpi"><b>60 min</b><span>chronométrées</span></div><div class="kpi"><b>36/60</b><span>pour réussir (60 %)</span></div><div class="kpi"><b>0</b><span>document autorisé</span></div></div>
- <div class="next">Pas de correction pendant l’épreuve. Tu peux marquer des questions pour y revenir. Le résultat détaillé par thème s’affiche à la fin. Questions tirées dans une banque de ${QUESTIONS.length} questions originales, réparties sur tous les thèmes.</div>
- <div class="row" style="margin-top:18px"><button class="pri" id="go">Commencer l’examen</button></div><p class="small mut">Si tu fermes la page, l’examen reprend où tu l’as laissé, chrono compris.</p>`;
+ const last=P.exams.slice(-1)[0];
+ $("#view").innerHTML=`<div class="ph"><h1>Examen blanc</h1><p class="lead">Mets-toi dans les conditions réelles de la certification PRINCE2 7 Foundation.${last?` Dernier score : <b>${last.score}/60</b>.`:""}</p></div>
+ <div class="kpis"><div class="kpi"><b>60</b><span>questions à choix multiple</span></div><div class="kpi"><b>60 min</b><span>chronométrées</span></div><div class="kpi"><b>36/60</b><span>pour réussir (60 %)</span></div><div class="kpi"><b>0</b><span>document autorisé</span></div></div>
+ <section class="card"><h2>Comment ça se passe</h2><ul class="rules">
+ <li><span class="ico">${ico("clock")}</span><div><b>Pas de correction pendant l’épreuve</b><div class="small mut">Comme le jour J : le résultat détaillé par thème s’affiche à la fin.</div></div></li>
+ <li><span class="ico warn">${ico("flag")}</span><div><b>Marque les questions douteuses</b><div class="small mut">Tu y reviens en fin d’épreuve depuis la grille de navigation.</div></div></li>
+ <li><span class="ico ok">${ico("layers")}</span><div><b>Tirage équilibré</b><div class="small mut">60 questions tirées dans une banque de ${QUESTIONS.length}, réparties sur tous les thèmes.</div></div></li>
+ <li><span class="ico">${ico("check")}</span><div><b>Reprise automatique</b><div class="small mut">Si tu fermes la page, l’examen reprend où tu l’as laissé, chrono compris.</div></div></li></ul>
+ <button class="pri" id="go">Commencer l’examen ${ico("arrow")}</button></section>`;
  $("#go").onclick=()=>{examState={qs:pickExam().map(i=>({i,o:shuffle([0,1,2,3]),a:null,f:false})),k:0,t0:Date.now(),dur:3600e3,done:false};examRun()};
 }
 function examRun(){
@@ -496,27 +732,27 @@ function examRun(){
  const draw=()=>{
   sset("p2.exam."+user,S);
   const q=S.qs[S.k],Q=QUESTIONS[q.i],na=S.qs.filter(x=>x.a!=null).length;
-  $("#view").innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="font-size:26px;margin:0">Examen blanc</h1><div class="timer" id="tm">${fmt(left())}</div></div>
-  <div class="qhead"><span>Question ${S.k+1} / 60</span><span>${na} répondues</span></div><div class="prog"><i style="width:${100*na/60}%"></i></div>
-  <div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt ${q.a===o?"sel":""}" data-o="${o}"><span class="l">${"ABCD"[n]}</span>${esc(Q[2][o])}</button>`).join("")}
-  <div class="row" style="margin-top:12px"><button id="pv" ${S.k?"":"disabled"}>← Précédente</button><button id="fg">${q.f?"Retirer le marquage":"Marquer pour revoir"}</button><button class="pri" id="nx" ${S.k<59?"":"disabled"}>Suivante →</button><button class="red" id="sb" style="margin-left:auto">Terminer</button></div>
-  <div class="navq">${S.qs.map((x,n)=>`<button data-n="${n}" class="${x.a!=null?"ans":""} ${x.f?"flag":""} ${n===S.k?"cur":""}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div><div id="cf"></div>`;
+  $("#view").innerHTML=`<div class="qwrap"><div class="etop"><span class="cnt small" style="font-weight:750">Question ${S.k+1} / 60</span><div class="bar2"><i style="width:${100*na/60}%"></i></div><span class="timer" id="tm">${ico("clock")}<span>${fmt(left())}</span></span></div>
+  <p class="eyebrow">${na} répondue${na>1?"s":""} sur 60</p><div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt ${q.a===o?"sel":""}" data-o="${o}"><span class="l">${"ABCD"[n]}</span><span>${esc(Q[2][o])}</span></button>`).join("")}
+  <div class="ectl"><button id="pv" ${S.k?"":"disabled"}>${ico("back")} Précédente</button><button id="fg" class="${q.f?"chip on":""}" style="${q.f?"min-height:46px;border-radius:12px":""}">${ico("flag")} ${q.f?"Marquée":"Marquer"}</button><button class="pri" id="nx" ${S.k<59?"":"disabled"}>Suivante ${ico("arrow")}</button><button class="red" id="sb">Terminer</button></div><div id="cf"></div>
+  <details class="card" style="margin-top:18px" ${matchMedia("(min-width:700px)").matches?"open":""}><summary>Grille des questions</summary><div class="navq">${S.qs.map((x,n)=>`<button data-n="${n}" class="${x.a!=null?"ans":""} ${x.f?"flag":""} ${n===S.k?"cur":""}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div>
+  <div class="legend"><span><i style="background:var(--pbg)"></i>répondue</span><span><i style="background:var(--wbg);border:1.5px solid var(--warn)"></i>marquée</span><span><i style="border:2.5px solid var(--pri)"></i>en cours</span></div></details></div>`;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.a=+b.dataset.o;draw()});
   document.querySelectorAll(".navq button").forEach(b=>b.onclick=()=>{S.k=+b.dataset.n;draw()});
   $("#pv").onclick=()=>{S.k--;draw()};$("#nx").onclick=()=>{S.k++;draw()};$("#fg").onclick=()=>{q.f=!q.f;draw()};
-  $("#sb").onclick=()=>{const r=60-na,fl=S.qs.filter(x=>x.f).length;$("#cf").innerHTML=`<div class="next">${r?`<b>${r} question(s) sans réponse.</b> `:""}${fl?`${fl} marquée(s). `:""}Confirmer la remise de la copie ?<div class="row" style="margin-top:8px"><button class="red" id="ok">Oui, terminer</button><button id="no">Continuer l’examen</button></div></div>`;$("#ok").onclick=finish;$("#no").onclick=()=>$("#cf").innerHTML=""};
+  $("#sb").onclick=()=>{const r=60-na,fl=S.qs.filter(x=>x.f).length;$("#cf").innerHTML=`<div class="next">${r?`<b>${r} question${r>1?"s":""} sans réponse.</b> `:""}${fl?`${fl} marquée${fl>1?"s":""}. `:""}Confirmer la remise de la copie ?<div class="row" style="margin-top:10px"><button class="red" id="ok">Oui, terminer</button><button id="no">Continuer l’examen</button></div></div>`;$("#ok").onclick=finish;$("#no").onclick=()=>$("#cf").innerHTML=""};
  };
- const iv=setInterval(()=>{const tm=$("#tm");if(!tm)return;const l=left();tm.textContent=fmt(l);tm.classList.toggle("warn",l<300e3);if(l<=0)finish()},1000);
+ const iv=setInterval(()=>{const tm=$("#tm");if(!tm)return;const l=left();tm.lastChild.textContent=fmt(l);tm.classList.toggle("warn",l<300e3);if(l<=0)finish()},1000);
  stopTimer=()=>clearInterval(iv);
  function finish(){
   clearInterval(iv);if(S.done)return;S.done=true;sset("p2.exam."+user,null);
   const by={};let sc=0;S.qs.forEach(x=>{const Q=QUESTIONS[x.i],ok=x.a===Q[3];if(ok)sc++;recordQ(x.i,ok);const b=by[Q[0]]=by[Q[0]]||{ok:0,n:0};b.n++;if(ok)b.ok++});
   P.exams.push({date:today(),score:sc,sec:Math.round((Date.now()-S.t0)/1000),by});saveP();
-  const pass=sc>=36;
-  $("#view").innerHTML=`<h1>Résultat de l’examen blanc</h1><div class="hero" style="grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)"><div><div class="big">${sc}<span style="font-size:.3em">/60</span></div><div class="verdict ${pass?"ok":"ko"}">${pass?"Réussi":"Non réussi"}</div><p class="mut">${Math.round(100*sc/60)} % · seuil 60 % · ${Math.round((Date.now()-S.t0)/60000)} min</p></div>
-  <div><h2 style="margin-top:0">Par thème</h2><div class="board">${THEMES.filter(t=>by[t.id]).map(t=>{const b=by[t.id],m=Math.round(100*b.ok/b.n);return `<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${m<60?"low":""}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${b.ok}/${b.n}</span></div>`}).join("")}</div></div></div>
-  <div class="row" style="margin-top:18px"><button class="pri" onclick="location.hash='faibles'">Travailler mes erreurs</button><button id="nw">Nouvel examen</button></div>
-  <h2>Correction détaillée</h2>${S.qs.map((x,n)=>{const Q=QUESTIONS[x.i],ok=x.a===Q[3];return `<details ${ok?"":"open"} class="card"><summary><span style="color:${ok?"var(--ok)":"var(--red)"}">${ok?"✓":"✗"}</span> ${n+1}. ${esc(Q[1])}</summary><p>Ta réponse : <b>${x.a==null?"aucune":esc(Q[2][x.a])}</b><br>Bonne réponse : <b>${esc(Q[2][Q[3]])}</b></p><div class="expl">${esc(Q[4])}</div></details>`}).join("")}`;
+  const pass=sc>=36,p=Math.round(100*sc/60);
+  $("#view").innerHTML=`<div class="qwrap"><div class="res">${ring(p,160,14,pass?"var(--ok)":"var(--ko)",`${sc}/60`)}<div class="verdict ${pass?"ok":"ko"}">${pass?"Réussi":"Non réussi"}</div><p class="lead" style="margin:6px auto 22px">${p} % · seuil 60 % · ${Math.round((Date.now()-S.t0)/60000)} min. ${pass?(sc>=42?"Belle marge : tu es prêt.":"Tu passes, vise 42/60 pour avoir de la marge."):"Travaille tes erreurs puis retente dans quelques jours."}</p>
+  <div class="row"><button class="pri" onclick="location.hash='faibles'">Travailler mes erreurs</button><button id="nw">Nouvel examen</button></div></div>
+  <section class="card" style="margin-top:28px"><h2>Résultat par thème</h2><div class="board">${THEMES.filter(t=>by[t.id]).map(t=>{const b=by[t.id],m=Math.round(100*b.ok/b.n);return `<div class="trow" onclick="location.hash='cours-${t.id}'"><span>${esc(t.court)}</span><div class="bar2"><i class="${lvl(m)}" style="width:${m}%"></i></div><span class="pct">${b.ok}/${b.n}</span></div>`}).join("")}</div></section>
+  <section class="card corr" style="margin-top:18px"><h2>Correction détaillée</h2>${S.qs.map((x,n)=>{const Q=QUESTIONS[x.i],ok=x.a===Q[3];return `<details ${ok?"":"open"}><summary><span class="s" style="background:${ok?"var(--ok)":"var(--ko)"}">${ok?"✓":"✗"}</span>${n+1}. ${esc(Q[1])}</summary><p class="small">Ta réponse : <b>${x.a==null?"aucune":esc(Q[2][x.a])}</b><br>Bonne réponse : <b>${esc(Q[2][Q[3]])}</b></p><div class="expl small">${esc(Q[4])}</div></details>`}).join("")}</section></div>`;
   $("#nw").onclick=()=>{examState=null;examen()};
  }
  if(left()<=0)finish();else draw();
@@ -525,17 +761,24 @@ function examRun(){
 // ---------- POINTS FAIBLES ----------
 function faibles(){
  const w=weakIdx(),ms=THEMES.map(t=>[t,mastery(t.id)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
- $("#view").innerHTML=`<h1>Points faibles</h1><p class="lead">Les questions ratées lors de tes deux dernières tentatives, et les thèmes les moins maîtrisés.</p>
- <h2>Thèmes à renforcer</h2><div class="cards">${ms.map(([t,m])=>`<div class="tile"><h3>${esc(t.court)} · ${m} %</h3><div class="row small"><a href="#cours-${t.id}">Cours</a><a href="#fiches-${t.id}">Fiche</a><a href="#quiz-${t.id}">Quiz</a><a href="#flashcards-${t.id}">Flashcards</a></div></div>`).join("")}</div>
- <h2>Questions à retravailler (${w.length})</h2>${w.length?`<div class="row"><button class="pri" id="rw">Refaire ces ${Math.min(w.length,20)} questions</button></div><ul style="margin-top:14px">${w.slice(0,40).map(i=>`<li>${esc(QUESTIONS[i][1])} <span class="mut small">(${esc(TH[QUESTIONS[i][0]].court)})</span></li>`).join("")}</ul>`:`<p class="mut">Rien pour l’instant : fais des quiz ou un examen blanc pour alimenter cette liste.</p>`}`;
- if(w.length)$("#rw").onclick=()=>runQuiz(shuffle(w).slice(0,20),"Retravailler mes erreurs","faibles");
+ $("#view").innerHTML=`<div class="ph"><h1>Points faibles</h1><p class="lead">Les questions ratées lors de tes deux dernières tentatives et les thèmes les moins maîtrisés. C’est ici que chaque minute de révision rapporte le plus.</p></div>
+ <h2>Thèmes à renforcer</h2><div class="cards">${ms.map(([t,m])=>`<div class="tile"><div class="qcard" style="margin-bottom:14px">${ring(m,52,5,lcol(m))}<div class="tx"><h3>${esc(t.court)}</h3><div class="small mut">maîtrise ${m} %</div></div></div><div class="chips"><a class="chip hl" href="#cours-${t.id}">Cours</a><a class="chip hl" href="#quiz-${t.id}">Quiz</a><a class="chip hl" href="#flashcards-${t.id}">Cartes</a></div></div>`).join("")}</div>
+ <div class="ch" style="margin-top:36px"><h2>Questions à retravailler · ${w.length}</h2>${w.length?`<button class="pri" id="rw">Refaire ${Math.min(w.length,20)} question${w.length>1?"s":""}</button>`:""}</div>
+ ${w.length?`<ul class="wq">${w.slice(0,40).map(i=>`<li><span>${esc(QUESTIONS[i][1])}</span><span class="pill">${esc(TH[QUESTIONS[i][0]].court)}</span></li>`).join("")}</ul>`:`<div class="card" style="text-align:center"><span class="ico ok" style="margin:0 auto 10px">${ico("check")}</span><p class="empty">Rien pour l’instant : fais des quiz ou un examen blanc pour alimenter cette liste.</p></div>`}`;
+ if(w.length)$("#rw").onclick=()=>runQuiz(shuffle(w).slice(0,20),"Mes erreurs","faibles");
 }
 
 // ---------- SOURCES ----------
 function sources(){
- $("#view").innerHTML=`<h1>Sources et méthode</h1><p class="lead">Le contenu suit la structure officielle de PRINCE2 7 (7 principes, 7 pratiques, 7 processus, 5 éléments intégrés). Les faits clés (format d’examen, procédures, types d’issues, nouveautés v7) ont été vérifiés sur les sources ci-dessous.</p>
- <ul>${SOURCES.map(s=>`<li>${s[1]?`<a href="${esc(s[1])}">${esc(s[0])}</a>`:esc(s[0])}</li>`).join("")}</ul>
- <h2>Bon à savoir</h2><ul><li>Les ${QUESTIONS.length} questions sont originales : elles ne reprennent pas les examens officiels. Pour t’étalonner, fais aussi l’examen d’essai officiel fourni par ton organisme de formation.</li><li>La terminologie française suit les usages courants des formations francophones ; à l’examen en français, les termes officiels peuvent légèrement différer (les termes anglais sont souvent donnés entre parenthèses ici).</li><li>Le manuel officiel <i>Managing Successful Projects with PRINCE2, 7th edition</i> reste la référence en cas de doute.</li></ul>`;
+ $("#view").innerHTML=`<div class="ph"><h1>Sources et méthode</h1><p class="lead">Le contenu suit la structure officielle de PRINCE2 7 : 5 éléments intégrés, 7 principes, 7 pratiques, 7 processus et le contexte du projet. Les faits clés ont été vérifiés sur les sources ci-dessous.</p></div>
+ <section class="card"><h2>Références</h2><div class="links">${SOURCES.map(s=>s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener"><span class="ico">${ico("link")}</span><span>${esc(s[0])}</span><span class="go">${ico("arrow")}</span></a>`:`<a><span class="ico">${ico("book")}</span><span>${esc(s[0])}</span></a>`).join("")}</div></section>
+ <section class="card" style="margin-top:18px"><h2>La méthode d’apprentissage</h2><ul class="klist">
+ <li><span><b>Objectifs annoncés</b> en début de chapitre, pour savoir ce que tu dois retenir.</span></li>
+ <li><span><b>Petits blocs et exemples concrets</b> : chaque notion est illustrée sur un même projet fil rouge.</span></li>
+ <li><span><b>Rappel actif</b> : questions de vérification juste après la lecture, puis quiz avec explication.</span></li>
+ <li><span><b>Répétition espacée</b> : les flashcards reviennent après 1, 3, 7, 16 puis 35 jours.</span></li>
+ <li><span><b>Pratique en conditions réelles</b> : examens blancs de 60 questions en 60 minutes.</span></li></ul></section>
+ <section class="card" style="margin-top:18px"><h2>Bon à savoir</h2><ul class="klist"><li><span>Les ${QUESTIONS.length} questions sont originales : elles ne reprennent pas les examens officiels. Pour t’étalonner, fais aussi l’examen d’essai officiel fourni par ton organisme de formation.</span></li><li><span>La terminologie française suit les usages des formations francophones ; à l’examen en français, les termes officiels peuvent légèrement différer (les termes anglais sont souvent donnés entre parenthèses).</span></li><li><span>Le manuel officiel <i>Managing Successful Projects with PRINCE2, 7th edition</i> reste la référence en cas de doute.</span></li></ul></section>`;
 }
 
 // ---------- BOOT ----------

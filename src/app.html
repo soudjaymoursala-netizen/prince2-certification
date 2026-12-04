@@ -2,6 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Révision PRINCE2 7</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=JSON.parse(localStorage.getItem("p2.theme")||"\"auto\"");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
@@ -15,8 +17,8 @@
  --bg:light-dark(#f6f7fb,#0e1016);--card:light-dark(#fff,#171a22);--ink:light-dark(#161a26,#eceef4);--mut:light-dark(#5d6475,#9ba2b3);
  --line:light-dark(#e6e8ef,#282c37);--soft:light-dark(#f1f2f7,#1f232d);
  --pri:light-dark(#4f46e5,#8b85ff);--on:light-dark(#fff,#11121a);--pbg:light-dark(#eef0ff,#212048);
- --ok:light-dark(#16a34a,#4ade80);--okbg:light-dark(#eaf8ef,#10291a);--ko:light-dark(#dc2626,#f87171);--kobg:light-dark(#fdeeee,#2e1517);
- --warn:light-dark(#d97706,#fbbf24);--wbg:light-dark(#fff5e6,#2b2110);--brand:#e4002b;
+ --ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#eaf8ef,#10291a);--ko:light-dark(#c81e1e,#f87171);--kobg:light-dark(#fdeeee,#2e1517);
+ --warn:light-dark(#b45309,#fbbf24);--wbg:light-dark(#fff5e6,#2b2110);--brand:#e4002b;
  --r:18px;--sh:0 1px 2px rgba(20,24,40,.04),0 6px 20px -8px rgba(20,24,40,.10);--top:64px}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -37,6 +39,11 @@ header.top{position:sticky;top:0;z-index:20;height:var(--top);background:color-m
 .who .av{width:34px;height:34px;border-radius:50%;background:var(--pbg);color:var(--pri);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
 .who .un{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-weight:600}
 .who #lo{min-height:38px;padding:6px 12px;font-size:14px;box-shadow:none;display:flex;gap:6px;align-items:center}
+.thm{min-height:38px;padding:6px 12px;font-size:14px;box-shadow:none;color:var(--mut)}
+.thm:hover{color:var(--ink)}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{min-height:38px;padding:6px 14px;font-size:14px;box-shadow:none;border:0;background:transparent;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
 .shell{display:grid;grid-template-columns:236px minmax(0,1fr);max-width:1360px;margin:0 auto}
 .shell.solo{grid-template-columns:minmax(0,1fr)}
 .snav{position:sticky;top:var(--top);height:calc(100vh - var(--top));padding:24px 14px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
@@ -198,7 +205,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 .fiche .fh h2{margin:0;flex:1 1 200px;font-size:19px}
 .klist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .klist li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}
-.klist li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--okbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.klist li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--okbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
 .trap{background:var(--wbg);border-radius:14px;padding:14px 16px;margin-top:16px}
 .trap b.h{display:flex;align-items:center;gap:8px;color:var(--warn);font-size:14px;margin-bottom:6px}
 .trap ul{margin:0;padding-left:20px}
@@ -219,12 +226,12 @@ details[open] summary::after{transform:rotate(-135deg)}
 .flash.flipped .in{transform:rotateY(180deg)}
 .flash .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);padding:44px 32px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(19px,2.6vw,25px);line-height:1.4;font-weight:700;letter-spacing:-.01em;min-height:300px}
 .flash .back{transform:rotateY(180deg);background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600;font-size:clamp(17px,2.2vw,21px)}
-.flash .tag{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65}
+.flash .tag{position:absolute;top:16px;left:20px;right:20px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.88}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .rate button{flex-direction:column;gap:0;min-height:58px;line-height:1.2}
-.rate button small{font-weight:600;font-size:12px;opacity:.75}
+.rate button small{font-weight:600;font-size:12px;opacity:.92}
 .rate .r0{color:var(--ko);border-color:color-mix(in srgb,var(--ko) 35%,var(--line))}
-.rate .r1{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,var(--line))}
+.rate .r1{color:color-mix(in srgb,var(--warn) 80%,var(--ink));border-color:color-mix(in srgb,var(--warn) 35%,var(--line))}
 .kbd{font-size:12px;color:var(--mut);text-align:center;margin-top:12px}
 .deck{margin-top:40px}
 
@@ -271,7 +278,7 @@ details[open] summary::after{transform:rotate(-135deg)}
 .ectl #sb{margin-left:auto}
 .navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:14px}
 .navq button{min-height:38px;padding:0;font-size:13px;border-radius:10px;box-shadow:none;border-width:1.5px}
-.navq button.ans{background:var(--pbg);color:var(--pri);border-color:transparent}
+.navq button.ans{background:var(--pbg);color:var(--pri);border-color:color-mix(in srgb,var(--pri) 45%,transparent)}
 .navq button.flag{background:var(--wbg);color:var(--warn);border-color:var(--warn)}
 .navq button.cur{border-color:var(--pri);border-width:2.5px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
@@ -344,11 +351,12 @@ details[open] summary::after{transform:rotate(-135deg)}
  .ectl #sb{margin-left:0}
  .flash .face{padding:44px 20px;min-height:260px}
  .who #lo span{display:none}
+ .thm span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<header class="top"><div class="bar"><a class="logo" href="#tableau">PRINCE2 <b>7</b><span class="lsub">Foundation</span></a><div class="who" id="who"></div></div></header>
+<header class="top"><div class="bar"><a class="logo" href="#tableau">PRINCE2 <b>7</b><span class="lsub">Foundation</span></a><div class="who" id="who"></div><button id="thm" class="thm ghost" type="button"></button></div></header>
 <div class="shell solo" id="shell">
  <nav class="snav" id="tabs" hidden aria-label="Navigation principale"></nav>
  <div class="content"><main id="view"><p>Chargement…</p></main>
@@ -380,7 +388,7 @@ async function hash(pw,salt){
 
 let user=sget("p2.session",null), P=null;
 const blank=()=>({read:{},cards:{},q:{},exams:[],days:[],created:today(),updated:0});
-function loadP(){P=Object.assign(blank(),sget("p2.prog."+user,{}))}
+function loadP(){P=Object.assign(blank(),sget("p2.prog."+user,{}));if(P.theme&&window.applyTheme){sset("p2.theme",P.theme);applyTheme(P.theme)}else{const t=sget("p2.theme","auto");if(t!=="auto")P.theme=t}}
 function saveP(local){const d=today();if(!P.days.includes(d))P.days.push(d);if(!local)P.updated=Date.now();sset("p2.prog."+user,P);if(!local)queuePush()}
 
 // ---------- SYNCHRONISATION CLOUD (Cloudflare Worker + D1) ----------
@@ -400,7 +408,7 @@ async function pull(){
  const t=tok();if(!API||!t)return setSync("local");setSync("busy");
  const r=await api("/api/progress",{token:t});
  if(!r.ok)return setSync(r.status===401?"exp":"off");
- if(r.j.data&&(r.j.updated_at||0)>(P.updated||0)){P=Object.assign(blank(),r.j.data);P.updated=r.j.updated_at;saveP(true);route()}
+ if(r.j.data&&(r.j.updated_at||0)>(P.updated||0)){P=Object.assign(blank(),r.j.data);P.updated=r.j.updated_at;saveP(true);if(P.theme){sset("p2.theme",P.theme);applyTheme(P.theme)}route()}
  else if((P.updated||0)>(r.j.updated_at||0))await push();
  setSync("ok");
 }
@@ -441,10 +449,18 @@ function resetView(){
 }
 // ---------- ICÔNES & CHROME ----------
 const IC={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",book:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5",file:"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4",cards:"M8 4h11a2 2 0 0 1 2 2v10M5 8h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z",quiz:"M9 11l3 3 9-9M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",exam:"M12 9v4l2.5 2M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9 2h6",target:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01",link:"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",flame:"M12 22c4 0 7-3 7-7 0-4.5-3.5-6.5-4.5-10C13 7 12 8 10 8c0-2-1-4-3-6 0 4-3 6.5-3 11 0 5 3.5 9 8 9z",check:"M5 12l5 5 9-10",x:"M6 6l12 12M18 6 6 18",arrow:"M5 12h14M13 6l6 6-6 6",back:"M19 12H5M11 18l-6-6 6-6",warn:"M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z",bulb:"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z",star:"M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z",clock:"M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",flag:"M5 21V4M5 4h11l-2 4 2 4H5",layers:"M12 3 2 8l10 5 10-5zM2 13l10 5 10-5"};
+IC.sun="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4";IC.moon="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z";IC.monitor="M3 4h18v12H3zM8 20h8M12 16v4";
 const ico=(n,c="")=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 function ring(p,size=56,sw=6,col="var(--pri)",label){const r=(size-sw)/2,c=2*Math.PI*r;return `<span class="ring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--soft)" stroke-width="${sw}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.max(0,Math.min(1,p/100)))}"/></svg><b>${label??p+"%"}</b></span>`}
 const lvl=m=>m>=60?"ok":m>=35?"mid":"low";
 const lcol=m=>m>=60?"var(--ok)":m>=35?"var(--warn)":"var(--ko)";
+const THM=[["auto","Système","monitor"],["light","Clair","sun"],["dark","Sombre","moon"]];
+function applyTheme(t){const r=document.documentElement;if(t==="light"||t==="dark")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+ const x=THM.find(z=>z[0]===t)||THM[0],b=$("#thm");if(b){b.innerHTML=ico(x[2])+`<span>${x[1]}</span>`;b.title=`Thème : ${x[1]}. Cliquer pour changer.`;b.setAttribute("aria-label",b.title)}
+ document.querySelectorAll(".seg [data-th]").forEach(e=>{e.classList.toggle("on",e.dataset.th===(x[0]));e.setAttribute("aria-pressed",e.dataset.th===x[0])})}
+window.applyTheme=applyTheme;
+function setTheme(t){sset("p2.theme",t);if(P&&user){P.theme=t;saveP()}applyTheme(t)}
+$("#thm").onclick=()=>{const cur=sget("p2.theme","auto"),i=THM.findIndex(z=>z[0]===cur);setTheme(THM[(i+1)%3][0])};
 function navOn(on){$("#tabs").hidden=!on;$("#bnav").hidden=!on;$("#shell").classList.toggle("solo",!on);document.body.classList.toggle("nav",on);if(!on)$("#who").innerHTML=""}
 
 function authView(mode="login"){
@@ -604,12 +620,14 @@ function dash(){
     <button style="margin-top:14px" class="wide" onclick="location.hash='examen'">Nouvel examen blanc</button></section>
   </div>
  </div>
+ <section class="card" style="margin-top:18px"><div class="ch" style="margin:0;align-items:center"><div><h2>Apparence</h2><span class="small mut">Le thème est enregistré avec ta progression.</span></div><div class="seg" role="group" aria-label="Thème">${THM.map(([k,n,i])=>`<button type="button" data-th="${k}">${ico(i)}${n}</button>`).join("")}</div></div></section>
  <details class="card" style="margin-top:18px"><summary>${ico("star")} Mon compte et ma progression</summary>
  ${API&&tok()?`<p class="small mut">Connecté en tant que <b>${esc(user)}</b>.</p>
  <div class="grid2"><form id="cpf" class="tile"><h3>Changer mon mot de passe</h3><label for="c0">Mot de passe actuel</label><input id="c0" type="password" autocomplete="current-password" required><label for="c1">Nouveau mot de passe</label><input id="c1" type="password" autocomplete="new-password" required minlength="6"><div class="err" id="ce"></div><button class="pri" type="submit">Enregistrer</button></form>
  <form id="rcf" class="tile"><h3>Nouveau code de secours</h3><p class="small mut">Si tu as perdu ton code, génère-en un nouveau. L’ancien ne fonctionnera plus.</p><label for="r0">Mot de passe actuel</label><input id="r0" type="password" autocomplete="current-password" required><div class="err" id="rce"></div><button type="submit">Générer un code</button></form></div>`:""}
  <div class="row" style="margin-top:14px"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
  <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p></details>`;
+ document.querySelectorAll(".seg [data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));applyTheme(sget("p2.theme","auto"));
  if($("#cpf"))$("#cpf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/password",{method:"POST",token:tok(),body:{current:$("#c0").value,password:$("#c1").value}});const m=$("#ce");
   if(r.ok){const us=sget("p2.users",{}),salt=Math.random().toString(36).slice(2);us[user]={salt,h:await hash($("#c1").value,salt)};sset("p2.users",us);m.style.color="var(--ok)";m.textContent="Mot de passe modifié.";e.target.reset()}else{m.style.color="";m.textContent=r.j.error||"Serveur injoignable."}};
  if($("#rcf"))$("#rcf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/recovery",{method:"POST",token:tok(),body:{current:$("#r0").value}});
@@ -736,7 +754,7 @@ function examRun(){
   <p class="eyebrow">${na} répondue${na>1?"s":""} sur 60</p><div class="qtext">${esc(Q[1])}</div>${q.o.map((o,n)=>`<button class="opt ${q.a===o?"sel":""}" data-o="${o}"><span class="l">${"ABCD"[n]}</span><span>${esc(Q[2][o])}</span></button>`).join("")}
   <div class="ectl"><button id="pv" ${S.k?"":"disabled"}>${ico("back")} Précédente</button><button id="fg" class="${q.f?"chip on":""}" style="${q.f?"min-height:46px;border-radius:12px":""}">${ico("flag")} ${q.f?"Marquée":"Marquer"}</button><button class="pri" id="nx" ${S.k<59?"":"disabled"}>Suivante ${ico("arrow")}</button><button class="red" id="sb">Terminer</button></div><div id="cf"></div>
   <details class="card" style="margin-top:18px" ${matchMedia("(min-width:700px)").matches?"open":""}><summary>Grille des questions</summary><div class="navq">${S.qs.map((x,n)=>`<button data-n="${n}" class="${x.a!=null?"ans":""} ${x.f?"flag":""} ${n===S.k?"cur":""}" aria-label="Question ${n+1}">${n+1}</button>`).join("")}</div>
-  <div class="legend"><span><i style="background:var(--pbg)"></i>répondue</span><span><i style="background:var(--wbg);border:1.5px solid var(--warn)"></i>marquée</span><span><i style="border:2.5px solid var(--pri)"></i>en cours</span></div></details></div>`;
+  <div class="legend"><span><i style="background:var(--pbg);border:1.5px solid color-mix(in srgb,var(--pri) 45%,transparent)"></i>répondue</span><span><i style="background:var(--wbg);border:1.5px solid var(--warn)"></i>marquée</span><span><i style="border:2.5px solid var(--pri)"></i>en cours</span></div></details></div>`;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{q.a=+b.dataset.o;draw()});
   document.querySelectorAll(".navq button").forEach(b=>b.onclick=()=>{S.k=+b.dataset.n;draw()});
   $("#pv").onclick=()=>{S.k--;draw()};$("#nx").onclick=()=>{S.k++;draw()};$("#fg").onclick=()=>{q.f=!q.f;draw()};
@@ -782,6 +800,7 @@ function sources(){
 }
 
 // ---------- BOOT ----------
+applyTheme(sget("p2.theme","auto"));
 if(user&&sget("p2.users",{})[user]){loadP();start();if(API)pull()}else{user=null;authView()}
 }
 </script>

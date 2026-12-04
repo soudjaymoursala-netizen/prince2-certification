@@ -5,110 +5,155 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, study tool used daily
-   IDEA a Swiss railway timetable: big numerals, strict rules, red signal for what matters
-   PICTURE the readiness board: projected exam score as a huge numeral + one bar per theme against the 60 % line
-   COLOUR white ground, black ink, signal red #e4002b, one grey; night #0e0e0e
+   IDEA a pilot's pre-flight board: one readiness gauge, clear checkpoints, red signal only where action is needed
+   PICTURE a navy "readiness" band with the projected-score gauge (0–60, pass tick at 36) beside the next action
+   COLOUR cool off-white ground, white cards, navy #0f1f3d band, signal red #e4002b, green pass, amber in-between; night #0d0f12
    TYPE Archivo wide 800 for titles and figures, Archivo for text
-   LAYOUT laptop: top bar + content up to 1100px; phone: bar, horizontal tab scroller, single column */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f3f3f3,#181818);--red:#e4002b;--ok:light-dark(#0a7a3b,#3ccf7b);--okbg:light-dark(#e7f5ec,#10291b);--kobg:light-dark(#fde8ec,#2e1016)}
+   LAYOUT laptop: band, then 2 columns (mastery board | path + key figures); phone: single column, gauge first */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0d0f12);--card:light-dark(#fff,#161a20);--ink:light-dark(#14161a,#eef0f3);--mut:light-dark(#5b6270,#9aa3b2);--line:light-dark(#e2e5eb,#262c35);--soft:light-dark(#eef0f4,#1d222a);--navy:#0f1f3d;--navy2:#1b3363;--red:#e4002b;--amber:light-dark(#c98a00,#f0b429);--ok:light-dark(#0a7a3b,#3ccf7b);--okbg:light-dark(#e7f5ec,#10291b);--kobg:light-dark(#fde8ec,#2e1016);--r:14px;--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header.top{border-bottom:4px solid var(--ink);position:sticky;top:0;background:var(--bg);z-index:5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
 .bar{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
-.logo{font-weight:900;font-stretch:118%;font-size:20px;letter-spacing:-.02em}
-.logo b{color:var(--red)}
+.logo{font-weight:900;font-stretch:118%;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo b{background:var(--red);color:#fff;border-radius:7px;padding:0 7px;font-size:16px;line-height:24px}
+.lsub{font-weight:600;font-stretch:100%;color:var(--mut);font-size:15px;letter-spacing:0}
 .who{margin-left:auto;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
-nav.tabs a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-bottom:4px solid transparent;margin-bottom:-4px}
-nav.tabs a.on{border-color:var(--red)}
+.who button{border-radius:999px}
+.who .un{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
+nav.tabs a{flex:none;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;border-radius:999px}
+nav.tabs a:hover{background:var(--soft)}
+nav.tabs a.on{background:var(--ink);color:var(--card)}
 main{padding-block:28px 64px}
-h1{font-weight:850;font-stretch:115%;font-size:clamp(30px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
-h2{font-weight:800;font-stretch:110%;font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:28px 0 10px}
-h3{font-size:18px;margin:0 0 6px}
+h1{font-weight:850;font-stretch:112%;font-size:clamp(28px,4.2vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-weight:800;font-stretch:108%;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:30px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
 h4{font-size:16px;margin:18px 0 6px}
 p.lead{color:var(--mut);margin:0 0 20px;max-width:62ch}
-button,.btn{font:inherit;font-weight:650;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:10px 16px;min-height:44px;cursor:pointer;border-radius:0}
-button:hover{background:var(--soft)}
-button.pri{background:var(--ink);color:var(--bg)}
-button.pri:hover{background:var(--red);border-color:var(--red)}
+a{color:inherit}
+button,.btn{font:inherit;font-weight:650;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 18px;min-height:44px;cursor:pointer;border-radius:10px;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--ink);border-color:var(--ink);color:var(--card)}
+button.pri:hover{background:var(--red);border-color:var(--red);color:#fff}
 button.red{background:var(--red);border-color:var(--red);color:#fff}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input,select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);width:100%;border-radius:0}
+input,select{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;border-radius:10px}
+input:focus{border-color:var(--ink);outline:none}
 label{font-weight:600;font-size:14px;display:block;margin:12px 0 4px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
-.card{border-top:3px solid var(--ink);padding:14px 0}
-.tile{border:1px solid var(--line);padding:16px;background:var(--bg)}
-.tile.click{cursor:pointer}
-.tile.click:hover{border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--card);box-shadow:var(--sh)}
+.tile.click{cursor:pointer;transition:border-color .15s,transform .15s}
+.tile.click:hover{border-color:var(--ink);transform:translateY(-1px)}
 .mut{color:var(--mut)}
 .small{font-size:14px}
-.big{font-weight:900;font-stretch:120%;font-size:clamp(64px,12vw,120px);line-height:.9;letter-spacing:-.04em}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:16px;margin-top:16px}
-.kpi b{display:block;font-weight:850;font-stretch:115%;font-size:30px;line-height:1.1}
+.big{font-weight:900;font-stretch:120%;font-size:clamp(56px,10vw,96px);line-height:.9;letter-spacing:-.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:16px}
+.kpi b{display:block;font-weight:850;font-stretch:112%;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi span{font-size:14px;color:var(--mut)}
-.board{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-.trow{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px;cursor:pointer;padding:4px 0}
-.trow:hover .tn{text-decoration:underline}
-.track{position:relative;height:18px;background:var(--soft)}
-.fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.trow{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:15px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.trow:hover{background:var(--soft)}
+.track{position:relative;height:10px;background:var(--soft);border-radius:99px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:99px;min-width:0}
 .fill.low{background:var(--red)}
-.pass{position:absolute;top:-4px;bottom:-4px;left:60%;width:2px;background:var(--red)}
+.fill.mid{background:var(--amber)}
+.pass{position:absolute;top:-4px;bottom:-4px;left:60%;width:2px;background:var(--ink);opacity:.35;border-radius:2px}
 .pct{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
-.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:28px}
-.next{border-left:6px solid var(--red);padding:12px 16px;background:var(--soft);margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:32px;align-items:start}
+.next{border-left:5px solid var(--red);padding:14px 18px;background:var(--card);border-radius:var(--r);margin-top:18px;box-shadow:var(--sh)}
 .lesson table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
-.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.lesson th,.lesson td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
 .lesson th{border-bottom:2px solid var(--ink)}
+.lesson{max-width:80ch;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px 18px;box-shadow:var(--sh)}
 .scroll{overflow-x:auto}
-.tip{border-left:4px solid var(--red);padding:8px 12px;background:var(--soft)}
-.lesson{max-width:78ch}
+.tip{border-left:4px solid var(--red);padding:10px 14px;background:var(--soft);border-radius:0 10px 10px 0}
 .side{display:grid;grid-template-columns:minmax(12em,15em) minmax(0,1fr);gap:28px}
-.toc a{display:block;padding:8px 10px;color:var(--ink);text-decoration:none;border-left:3px solid var(--line);font-size:15px}
-.toc a.on{border-color:var(--red);font-weight:700}
+.toc{position:sticky;top:120px;align-self:start}
+.toc a{display:block;padding:8px 12px;color:var(--ink);text-decoration:none;border-radius:8px;font-size:15px;margin-bottom:2px}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--card);box-shadow:var(--sh);font-weight:700;border-left:4px solid var(--red)}
 .toc a .chk{color:var(--ok);float:right}
-.flash{border:2px solid var(--ink);min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;cursor:pointer;font-size:clamp(19px,2.6vw,24px);line-height:1.35;font-weight:600;position:relative}
-.flash .tag{position:absolute;top:10px;left:12px;font-size:13px;color:var(--mut);font-weight:500}
-.flash.back{background:var(--ink);color:var(--bg)}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:32px;cursor:pointer;font-size:clamp(19px,2.6vw,24px);line-height:1.35;font-weight:600;position:relative}
+.flash .tag{position:absolute;top:12px;left:16px;font-size:13px;color:var(--mut);font-weight:500}
+.flash.back{background:var(--navy);border-color:var(--navy);color:#fff}
 .flash.back .tag{color:inherit;opacity:.7}
-.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500;border-width:1px;border-color:var(--line);padding:12px 14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-weight:500;padding:13px 16px;background:var(--card)}
 .opt:hover{border-color:var(--ink)}
 .opt.sel{border:2px solid var(--ink);font-weight:700}
 .opt.good{background:var(--okbg);border:2px solid var(--ok)}
 .opt.bad{background:var(--kobg);border:2px solid var(--red)}
-.opt .l{display:inline-block;width:1.6em;font-weight:800}
-.expl{padding:12px 14px;background:var(--soft);border-left:4px solid var(--ink);margin-top:10px}
+.opt .l{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);font-weight:800;margin-right:10px;font-size:14px}
+.expl{padding:14px 16px;background:var(--card);border-left:4px solid var(--navy2);border-radius:0 10px 10px 0;margin-top:10px;box-shadow:var(--sh)}
 .qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:6px}
 .qtext{font-size:20px;font-weight:650;line-height:1.35;margin:4px 0 12px}
 .timer{font-weight:850;font-stretch:115%;font-variant-numeric:tabular-nums;font-size:28px}
 .timer.warn{color:var(--red)}
-.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:16px}
-.navq button{min-height:38px;padding:0;font-size:13px;border-width:1px;border-color:var(--line)}
-.navq button.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.navq{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:5px;margin-top:16px}
+.navq button{min-height:38px;padding:0;font-size:13px;border-radius:8px}
+.navq button.ans{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .navq button.flag{outline:3px solid var(--red);outline-offset:-3px}
 .navq button.cur{border:2px solid var(--red)}
-.prog{height:6px;background:var(--soft);margin:8px 0 16px}
-.prog i{display:block;height:100%;background:var(--red)}
-.mn{border-top:3px solid var(--red);padding-top:10px}
+.prog{height:6px;background:var(--line);margin:8px 0 16px;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red);border-radius:99px}
+.mn{border-left:4px solid var(--red);padding:2px 0 2px 12px}
 .mn h3{font-size:16px}
 .verdict{font-weight:900;font-stretch:118%;font-size:clamp(28px,5vw,40px)}
 .verdict.ok{color:var(--ok)}
 .verdict.ko{color:var(--red)}
-.auth{max-width:440px;margin:6vh auto 0}
-.code{font:800 clamp(22px,6vw,30px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:18px;border:3px solid var(--red);text-align:center;overflow-wrap:anywhere}
+.auth{max-width:460px;margin:5vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--sh)}
+.code{font:800 clamp(22px,6vw,30px)/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;padding:18px;border:2px dashed var(--red);border-radius:12px;text-align:center;overflow-wrap:anywhere}
 .err{color:var(--red);font-weight:600;min-height:1.5em;margin-top:8px}
-.hist td,.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.hist td,.hist th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
 .hist{border-collapse:collapse;width:100%;font-size:15px}
 details summary{cursor:pointer;font-weight:650;padding:6px 0}
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--mut)}
-@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who .un{display:none}}
-@media(max-width:760px){.hero,.side{grid-template-columns:minmax(0,1fr)}.toc{display:flex;overflow-x:auto;gap:4px}.toc a{flex:none;border-left:0;border-bottom:3px solid var(--line)}.toc a.on{border-color:var(--red)}.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:14px}.qtext{font-size:18px}}
-@media(prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+/* --- tableau de bord --- */
+.hello{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hello h1{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.hello .sub{color:var(--mut);font-size:15px}
+.band{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:auto minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;box-shadow:0 10px 30px -12px rgba(15,31,61,.5)}
+.gauge{position:relative;width:200px;height:200px}
+.gauge svg{width:100%;height:100%}
+.gauge .gv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge .gn{font-weight:900;font-stretch:118%;font-size:58px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gauge .gn small{font-size:20px;opacity:.7;font-weight:700;letter-spacing:0}
+.gauge .gl{font-size:13px;opacity:.75;margin-top:4px}
+.band .kick{font-size:13px;opacity:.75;font-weight:600;margin:0 0 6px}
+.band .msg{font-size:clamp(19px,2.2vw,24px);font-weight:700;line-height:1.3;margin:0 0 14px}
+.band .sm{font-size:14px;opacity:.8;margin:0 0 16px}
+.band button.go{background:var(--red);border-color:var(--red);color:#fff}
+.band button.go:hover{background:#fff;color:var(--navy);border-color:#fff}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.mini b{display:block;font-weight:850;font-stretch:112%;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.mini span{font-size:13px;opacity:.75}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.card h2{margin:0 0 4px;font-size:19px}
+.card .hint{font-size:13px;color:var(--mut);margin:0 0 12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:10px 0;position:relative}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:44px;bottom:-4px;width:2px;background:var(--line)}
+.steps .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft);color:var(--mut);font-size:15px}
+.steps li.done .dot{background:var(--ok);color:#fff}
+.steps li.cur .dot{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 20%,transparent)}
+.steps b{display:block;font-size:15px}
+.steps span{font-size:14px;color:var(--mut)}
+.stack3{display:grid;gap:18px}
+.empty{color:var(--mut);font-size:15px;padding:6px 0}
+@media(max-width:980px){.band{grid-template-columns:auto minmax(0,1fr)}.band .minis{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header.top{position:static}.lsub{display:none}.bar{flex-wrap:nowrap}.who .un{display:none}.band{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.band .row{justify-content:center}.band .minis{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.gauge{width:170px;height:170px}.gauge .gn{font-size:48px}.card{padding:16px}.auth{padding:20px}}
+@media(max-width:760px){.hero,.side{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:4px}.toc a{flex:none}.trow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3em;font-size:14px;padding:6px 4px}.qtext{font-size:18px}.lesson{padding:4px 14px 14px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}.gauge .arc{transition:stroke-dashoffset .8s ease}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -692,7 +737,7 @@ const VIEWS=[["tableau","Tableau de bord"],["cours","Cours"],["fiches","Fiches &
 let examState=null,stopTimer=null;
 function start(){
  $("#tabs").hidden=false;
- $("#who").innerHTML=`<span id="sy" class="small"></span><span class="un">${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;setSync(sync);
+ $("#who").innerHTML=`<span id="sy" class="small"></span><span class="un" title="${esc(user)}">${esc(user)}</span><button id="lo" style="min-height:36px;padding:4px 10px;font-size:14px">Déconnexion</button>`;setSync(sync);
  $("#lo").onclick=async()=>{if(stopTimer){stopTimer();stopTimer=null}clearTimeout(pushT);const t=tok();if(API&&t){await push();api("/api/logout",{method:"POST",token:t});sset("p2.tok."+user,null)}sset("p2.session",null);user=null;examState=null;setSync("local");authView("login")};
  route();
 }
@@ -712,42 +757,57 @@ window.addEventListener("hashchange",route);
 function dash(){
  const pr=projected(),ms=THEMES.map(t=>[t,mastery(t.id)]),avg=Math.round(ms.reduce((a,b)=>a+b[1],0)/ms.length);
  const weakest=ms.slice().sort((a,b)=>a[1]-b[1])[0][0];
- const read=THEMES.filter(t=>P.read[t.id]).length,d=due().length,ex=P.exams;
- let next;
- if(read<THEMES.length){const t=THEMES.find(t=>!P.read[t.id]);next=`Lis le cours <b>${esc(t.nom)}</b>, puis fais son quiz.`+`<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='cours-${t.id}'">Ouvrir le cours</button></div>`}
- else if(d>15)next=`Tu as <b>${d} flashcards</b> à revoir aujourd’hui.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='flashcards'">Réviser maintenant</button></div>`;
- else if(!ex.length||pr==null||pr<40)next=`Renforce ton point le plus faible : <b>${esc(weakest.nom)}</b>.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='quiz-${weakest.id}'">Quiz ${esc(weakest.court)}</button></div>`;
- else next=`Tu es prêt pour un examen blanc complet en conditions réelles.<div class="row" style="margin-top:10px"><button class="pri" onclick="location.hash='examen'">Lancer l’examen blanc</button></div>`;
+ const read=THEMES.filter(t=>P.read[t.id]).length,d=due().length,ex=P.exams,seen=qSeen();
+ const name=(user.split("@")[0]||user).replace(/[._-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+ const h=new Date().getHours(),hi=h<5||h>=18?"Bonsoir":"Bonjour";
+ let msg,sm,btn,go;
+ if(read<THEMES.length){const t=THEMES.find(t=>!P.read[t.id]);msg=`Lis le cours « ${esc(t.court)} »`;sm=`Chapitre ${THEMES.indexOf(t)+1} sur ${THEMES.length}, puis fais son quiz pour ancrer les notions.`;btn="Ouvrir le cours";go="cours-"+t.id}
+ else if(d>15){msg=`${d} flashcards t’attendent`;sm="La répétition espacée fixe le vocabulaire PRINCE2 : 10 minutes suffisent.";btn="Réviser maintenant";go="flashcards"}
+ else if(!ex.length||pr==null||pr<40){msg=`Renforce « ${esc(weakest.court)} »`;sm="C’est ton thème le moins maîtrisé : un quiz de 10 questions avec explications.";btn="Lancer le quiz";go="quiz-"+weakest.id}
+ else{msg="Tu es prêt pour un examen blanc";sm="60 questions, 60 minutes, comme le jour J.";btn="Lancer l’examen blanc";go="examen"}
+ const R=80,C=2*Math.PI*R,arc=.75*C,val=pr==null?0:pr/60,pass=36/60;
+ const ang=(135+270*pass)*Math.PI/180,tx=100+R*Math.cos(ang),ty=100+R*Math.sin(ang),tx2=100+(R+14)*Math.cos(ang),ty2=100+(R+14)*Math.sin(ang);
+ const gcol=pr==null?"rgba(255,255,255,.35)":pr>=36?"#3ccf7b":pr>=28?"#f0b429":"#ff4d6d";
+ const lvl=m=>m>=60?"":m>=35?"mid":"low";
+ const steps=[["Comprendre","Lire les 12 cours et faire chaque quiz",read>=THEMES.length],["Mémoriser","Fiches, mnémos et flashcards au quotidien",cardBox()>.4],["S’entraîner","Quiz et points faibles : 70 % partout",ms.every(x=>x[1]>=70)],["Se tester","Examens blancs : 42/60 deux fois de suite",ex.slice(-2).length===2&&ex.slice(-2).every(e=>e.score>=42)]];
+ const cur=steps.findIndex(s=>!s[2]);
  $("#view").innerHTML=`
- <div class="hero"><div>
-  <h1>Bonjour ${esc(user)}</h1>
-  <p class="mut small" style="margin:0">Score projeté à l’examen</p>
-  <div class="big" style="color:${pr!=null&&pr>=36?"var(--ok)":"var(--ink)"}">${pr==null?"—":pr}<span style="font-size:.3em;letter-spacing:0">/60</span></div>
-  <p class="small mut">${pr==null?"Réponds à au moins 10 questions pour obtenir une projection.":pr>=36?"Au-dessus du seuil de réussite (36). Continue à consolider.":"Seuil de réussite : 36/60. Encore "+(36-pr)+" points à gagner."}</p>
-  <div class="next">${next}</div>
- </div><div>
-  <h2 style="margin-top:0">Maîtrise par thème</h2>
-  <p class="small mut" style="margin-top:-6px">Combine cours lu, quiz (3 dernières réponses) et flashcards. Trait rouge : seuil de 60 %.</p>
-  <div class="board">${ms.map(([t,m])=>`<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${m<60?"low":""}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${m}%</span></div>`).join("")}</div>
- </div></div>
- <div class="kpis">
-  <div class="kpi"><b>${avg}%</b><span>maîtrise moyenne</span></div>
-  <div class="kpi"><b>${read}/${THEMES.length}</b><span>cours lus</span></div>
-  <div class="kpi"><b>${d}</b><span>flashcards à revoir</span></div>
-  <div class="kpi"><b>${qSeen()}/${QUESTIONS.length}</b><span>questions vues</span></div>
-  <div class="kpi"><b>${streak()} j</b><span>série de révision</span></div>
-  <div class="kpi"><b>${ex.length}</b><span>examens blancs</span></div>
+ <div class="hello"><div style="min-width:0"><h1 title="${esc(user)}">${hi} ${esc(name)}</h1><div class="sub">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} · série de ${streak()} jour${streak()>1?"s":""}</div></div></div>
+ <section class="band">
+  <div class="gauge" role="img" aria-label="Score projeté ${pr==null?"non disponible":pr+" sur 60"}">
+   <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${arc} ${C}" transform="rotate(135 100 100)"/>
+   <circle class="arc" cx="100" cy="100" r="${R}" fill="none" stroke="${gcol}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${arc} ${C}" stroke-dashoffset="${arc*(1-val)}" transform="rotate(135 100 100)"/>
+   <line x1="${tx}" y1="${ty}" x2="${tx2}" y2="${ty2}" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+   <div class="gv"><div><div class="gn">${pr==null?"?":pr}<small>/60</small></div><div class="gl">${pr==null?"score projeté":pr>=36?"au-dessus du seuil":"seuil de réussite : 36"}</div></div></div>
+  </div>
+  <div><p class="kick">${pr==null?"Réponds à 10 questions pour obtenir ta projection":"Ta prochaine étape"}</p><p class="msg">${msg}</p><p class="sm">${sm}</p><div class="row"><button class="go" onclick="location.hash='${go}'">${btn}</button></div></div>
+  <div class="minis">
+   <div class="mini"><b>${read}/${THEMES.length}</b><span>cours lus</span></div>
+   <div class="mini"><b>${d}</b><span>flashcards à revoir</span></div>
+   <div class="mini"><b>${seen}/${QUESTIONS.length}</b><span>questions vues</span></div>
+   <div class="mini"><b>${ex.length}</b><span>examen${ex.length>1?"s":""} blanc${ex.length>1?"s":""}</span></div>
+  </div>
+ </section>
+ <div class="dgrid">
+  <section class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h2>Maîtrise par thème</h2><span class="pct" style="font-size:15px">moyenne ${avg} %</span></div>
+   <p class="hint">Cours lu, 3 dernières réponses aux quiz et flashcards. Clique sur un thème pour l’ouvrir.</p>
+   <div class="board">${ms.map(([t,m])=>`<div class="trow" onclick="location.hash='cours-${t.id}'"><span class="tn">${esc(t.court)}</span><div class="track"><div class="fill ${lvl(m)}" style="width:${m}%"></div><div class="pass"></div></div><span class="pct">${m}%</span></div>`).join("")}</div>
+   <div class="legend"><span><i style="background:var(--red)"></i>à travailler</span><span><i style="background:var(--amber)"></i>en progrès</span><span><i style="background:var(--ok)"></i>maîtrisé (60 % et plus)</span><span><i style="background:var(--ink);opacity:.35;width:2px"></i>seuil 60 %</span></div>
+  </section>
+  <div class="stack3">
+   <section class="card"><h2>Parcours conseillé</h2><p class="hint">Quatre étapes jusqu’au jour de l’examen.</p>
+    <ol class="steps">${steps.map((s,i)=>`<li class="${s[2]?"done":i===cur?"cur":""}"><div class="dot">${s[2]?"✓":i+1}</div><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("")}</ol></section>
+   <section class="card"><h2>Examens blancs</h2>
+    ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th></tr>${ex.slice(-5).reverse().map(e=>`<tr><td>${esc(new Date(e.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))}</td><td><b>${e.score}/60</b></td><td style="color:${e.score>=36?"var(--ok)":"var(--red)"};font-weight:650">${e.score>=36?"Réussi":"Non réussi"}</td></tr>`).join("")}</table></div>`:`<p class="empty">Aucun pour l’instant. Passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
+    <div class="row" style="margin-top:12px"><button onclick="location.hash='examen'">Nouvel examen blanc</button></div></section>
+  </div>
  </div>
- <h2>Parcours conseillé</h2>
- <div class="cards">${[["1","Comprendre","Lis les 12 cours dans l’ordre et fais le quiz de chaque chapitre juste après.",read>=THEMES.length],["2","Mémoriser","Fiches et mnémos, puis flashcards chaque jour (10 min suffisent).",cardBox()>.4],["3","S’entraîner","Quiz mélangés et points faibles jusqu’à dépasser 70 % partout.",ms.every(x=>x[1]>=70)],["4","Se tester","Examens blancs chronométrés : vise 42/60 ou plus deux fois de suite.",ex.slice(-2).length===2&&ex.slice(-2).every(e=>e.score>=42)]].map(s=>`<div class="tile"><h3>${s[0]}. ${s[1]} ${s[3]?'<span style="color:var(--ok)">✓</span>':""}</h3><div class="small">${s[2]}</div></div>`).join("")}</div>
- <h2>Historique des examens blancs</h2>
- ${ex.length?`<div class="scroll"><table class="hist"><tr><th>Date</th><th>Score</th><th>Résultat</th><th>Durée</th></tr>${ex.slice().reverse().map(e=>`<tr><td>${esc(e.date)}</td><td><b>${e.score}/60</b></td><td style="color:${e.score>=36?"var(--ok)":"var(--red)"}">${e.score>=36?"Réussi":"Échoué"}</td><td>${Math.round(e.sec/60)} min</td></tr>`).join("")}</table></div>`:`<p class="mut">Aucun examen blanc pour l’instant. Conseil : passe le premier après avoir lu tous les cours, puis un par semaine.</p>`}
- ${API&&tok()?`<h2>Mon compte</h2><p class="small mut" style="margin-top:-4px">Connecté en tant que <b>${esc(user)}</b>.</p>
+ <details class="card" style="margin-top:18px"><summary>Mon compte et ma progression</summary>
+ ${API&&tok()?`<p class="small mut">Connecté en tant que <b>${esc(user)}</b>.</p>
  <div class="grid2"><form id="cpf" class="tile"><h3>Changer mon mot de passe</h3><label for="c0">Mot de passe actuel</label><input id="c0" type="password" autocomplete="current-password" required><label for="c1">Nouveau mot de passe</label><input id="c1" type="password" autocomplete="new-password" required minlength="6"><div class="err" id="ce"></div><button class="pri" type="submit">Enregistrer</button></form>
  <form id="rcf" class="tile"><h3>Nouveau code de secours</h3><p class="small">Si tu as perdu ton code, génère-en un nouveau. L’ancien ne fonctionnera plus.</p><label for="r0">Mot de passe actuel</label><input id="r0" type="password" autocomplete="current-password" required><div class="err" id="rce"></div><button type="submit">Générer un code</button></form></div>`:""}
- <h2>Ma progression</h2>
- <div class="row"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
- <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p>`;
+ <div class="row" style="margin-top:14px"><button onclick="window.__exp()">Exporter ma progression</button><button id="rs">Réinitialiser ma progression</button></div>
+ <p class="small mut">L’export crée un fichier à importer sur un autre appareil ou navigateur.</p></details>`;
  if($("#cpf"))$("#cpf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/password",{method:"POST",token:tok(),body:{current:$("#c0").value,password:$("#c1").value}});const m=$("#ce");
   if(r.ok){const us=sget("p2.users",{}),salt=Math.random().toString(36).slice(2);us[user]={salt,h:await hash($("#c1").value,salt)};sset("p2.users",us);m.style.color="var(--ok)";m.textContent="Mot de passe modifié.";e.target.reset()}else{m.style.color="";m.textContent=r.j.error||"Serveur injoignable."}};
  if($("#rcf"))$("#rcf").onsubmit=async e=>{e.preventDefault();const r=await api("/api/recovery",{method:"POST",token:tok(),body:{current:$("#r0").value}});

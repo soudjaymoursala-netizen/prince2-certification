@@ -17,3 +17,9 @@ Application web statique (un seul fichier `index.html`) pour préparer la certif
 Tout le contenu est dans `src/data.js`. Reconstruire `index.html` : remplacer `/*DATA*/` dans `src/app.html` par le contenu de `src/data.js`.
 
 Contenu rédigé pour cet outil, non officiel. PRINCE2® est une marque déposée de PeopleCert.
+
+## Synchronisation en ligne (Cloudflare)
+- `worker/worker.js` : API (inscription, connexion, sauvegarde de la progression), mots de passe hachés PBKDF2 (100 000 itérations), sessions de 60 jours, limitation des tentatives.
+- `worker/schema.sql` : tables D1 (`users`, `sessions`, `progress`, `attempts`). Base `prince2-revision` déjà créée.
+- `config.js` : mettre l’URL du Worker dans `window.P2_API`. Vide = mode local uniquement (comme avant).
+- Déploiement en ligne de commande : `cd worker && npx wrangler deploy`.

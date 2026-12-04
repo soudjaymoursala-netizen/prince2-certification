@@ -1,0 +1,8 @@
+name = "prince2-revision-api"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prince2-revision"
+database_id = "6830d137-898e-4559-b4cf-a807d61936da"
